@@ -309,7 +309,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .prop{border-radius:var(--r);background:var(--hi-soft);padding:16px 16px 17px;margin-bottom:22px}
 .prop .lbl{display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:750;letter-spacing:.06em;text-transform:uppercase;color:var(--hi-ink);margin-bottom:8px}
 .prop .lbl svg{width:17px;height:17px}
-.prop p{font-family:var(--ff-read);font-size:17.5px;line-height:1.5;color:var(--ink);font-weight:500}
+.prop p{font-family:var(--ff-read);font-size:17.5px;line-height:1.5;color:var(--ink);font-weight:500;white-space:pre-line;overflow-wrap:anywhere}
 .path{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
 .path .pc{display:inline-flex;align-items:center;gap:7px;padding:8px 12px;border-radius:12px;background:var(--surface);
   border:1px solid var(--line);font-size:14.5px;font-weight:600;text-align:left}
@@ -440,6 +440,9 @@ C.arvore.forEach(function(r){
   (ARVKIDS[p]=ARVKIDS[p]||[]).push(r);
   if(p!=='_'){ var rn=r[A_COD].split('.')[0]; RAMOCOUNT[rn]=(RAMOCOUNT[rn]||0)+1; }
 });
+/* verbetes que mudaram de nome: a árvore e as resoluções ainda trazem o nome antigo (fonte/equivalencias.json) */
+var EQ=C.equiv||{}, EQR={};
+Object.keys(EQ).forEach(function(k){ var o=nz(EQ[k]); EQR[o]=k; if(ARVN[o]&&!ARVN[k]) ARVN[k]=ARVN[o]; });
 C.resolucoes.forEach(function(r){RESI[r[R_N]]=r;});
 C.cruz.forEach(function(r){CRUZI[nz(r[1])]=r;});
 C.termos.forEach(function(t){
@@ -759,6 +762,11 @@ function vTermo(nome){
     '<h2>'+esc(cap(titulo))+'</h2>'+(gram?'<p class="gram">'+esc(gram.toLowerCase())+'</p>':'')+
     '<div class="tags">'+(t?anelTag(t[T_ANEL])+encTag(t[T_ENC]):'')+(v?'<span class="tag dic">No dicionário</span>':'')+'</div></div>';
   if(v&&v[V_PROP]) h+='<div class="prop"><div class="lbl">'+ico('pena')+'Proposta de definição</div><p>'+esc(v[V_PROP])+'</p></div>';
+  if(!v&&EQR[k]&&VERI[EQR[k]]) h+='<section class="sec"><p class="note" style="font-size:15px">No dicionário, este termo passou a ser o verbete '+
+    '<button class="btn-link" style="font-size:15px;white-space:normal" data-termo="'+esc(VERI[EQR[k]][V_TERMO])+'">'+esc(VERI[EQR[k]][V_TERMO])+'</button>.</p></section>';
+  var ka=v&&EQ[k]?nz(EQ[k]):'';
+  if(ka&&(TERI[ka]||ARVN[ka])) h+='<section class="sec"><p class="note" style="font-size:15px">Nome anterior, ainda usado '+
+    [ARVN[ka]?'na árvore de domínio':'',TERI[ka]?'nas resoluções do Conarq':''].filter(Boolean).join(' e ')+': <button class="btn-link" style="font-size:15px;white-space:normal" data-termo="'+esc(EQ[k])+'">'+esc(cap(EQ[k]))+'</button>.</p></section>';
   if(cod){
     var parts=cod.split('.'), path=[];
     for(var i=1;i<=parts.length;i++){ var c=parts.slice(0,i).join('.'), nd=ARVI[c]; if(nd) path.push([c,nd[A_TERMO]]); }

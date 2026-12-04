@@ -1,0 +1,8 @@
+{
+  "_leia": "Verbetes que mudaram de nome na planilha enquanto a árvore de domínio (e as resoluções) ainda trazem o nome antigo. A chave é o nome atual do verbete, como está na planilha; o valor é o nome antigo. Serve para o verbete continuar ligado ao nó da árvore e para o app indicar, na ficha de um nome, o outro. Quando a árvore for atualizada com o nome novo, apague a linha.",
+  "Documentação audiovisual": "Documento audiovisual",
+  "Documentação iconográfica": "Documento iconográfico",
+  "Documentação sonora": "Documento Sonoro",
+  "Fundo Arquivístico": "Fundo",
+  "Identificação arquivística": "Identificação"
+}

@@ -60,9 +60,9 @@ def sem_marca(t):
 
 # Nota de escopo: é contexto da definição e é publicada; os comentários de trabalho da mesma coluna, não.
 # Entra no app (1) o texto registrado em notas_de_escopo.json e (2) todo parágrafo da planilha que
-# começa por "Nota de escopo:". O resto da célula é comentário e fica de fora.
+# começa por "Nota de escopo:" ou "Nota:". O resto da célula é comentário e fica de fora.
 NOTAS = {k: v for k, v in json.load(open(D + 'notas_de_escopo.json', encoding='utf-8')).items() if not k.startswith('_')}
-_rot_nota = re.compile(r'^\s*nota de escopo\s*:\s*', re.I)
+_rot_nota = re.compile(r'^\s*nota(?:\s+de\s+escopo)?\s*:\s*', re.I)   # "Nota de escopo:" ou só "Nota:"
 notas_usadas = []
 def nota_de_escopo(termo, celula):
     if termo in NOTAS:
@@ -100,6 +100,27 @@ termos = [[clean(t['termo']), ramo_n(t['ramo']) if t['ramo'] != 'Fora da árvore
            t['ocorrencias'], t['n_res'], t['resolucoes'], t['convergencia'], t['redacoes'],
            t['dbta'], t['selecao'], t['codigo_arvore'], t['ind_formal'],
            t['encaminhamento'], ''] for t in d['diagnostico']]
+
+# ---- verbetes que mudaram de nome (a árvore e as resoluções ainda trazem o nome antigo)
+def nz(t):
+    t = unicodedata.normalize('NFD', str(t).lower())
+    return re.sub(r'\s+', ' ', ''.join(c for c in t if unicodedata.category(c) != 'Mn')).strip()
+EQUIV = {k: v for k, v in json.load(open(D + 'equivalencias.json', encoding='utf-8')).items() if not k.startswith('_')}
+_verb = {nz(v[0]) for v in verbetes}
+_arv = {nz(a[1]) for a in arvore}
+_faltam = sorted(k for k in EQUIV if nz(k) not in _verb)
+if _faltam:
+    raise SystemExit('equivalencias.json cita verbetes que não estão na planilha: ' + ', '.join(_faltam))
+_com_posicao = _arv | {nz(k) for k, v in EQUIV.items() if nz(v) in _arv}
+
+# ---- situação no dicionário: a planilha de diagnóstico foi feita com uma versão anterior do dicionário.
+# Termo das resoluções que hoje é verbete deixa de aparecer como "Não consta".
+atualizados = []
+for t in termos:
+    k = nz(t[0])
+    if t[9] == 'Não consta' and k in _verb:
+        t[9] = 'Verbete' if k in _com_posicao else 'Sem posição na árvore'
+        atualizados.append(t[0])
 
 # ---- prévia da definição de cada termo (para as listas)
 def curta(t, n=170):
@@ -153,7 +174,8 @@ graficos = {
 }
 
 core = {'ramos': RAMOS, 'arvore': arvore, 'verbetes': verbetes, 'resolucoes': resolucoes,
-        'termos': termos, 'cruz': cruz, 'kpis': kpis, 'graficos': graficos}
+        'termos': termos, 'cruz': cruz, 'kpis': kpis, 'graficos': graficos,
+        'equiv': {nz(k): v for k, v in EQUIV.items()}}
 
 # ---- ocorrências (arquivo separado, carregado sob demanda; conferência e observação não são publicadas)
 oc = [[clean(c['termo']), clean(c['como_consta']), clean(c['definicao']), c['res'],
@@ -196,4 +218,5 @@ print('ramos:', RAMOS)
 print('por_res count:', len(graficos['por_res']), graficos['por_res'][:3])
 print('kpis ok, graficos keys:', {k: len(v) for k,v in graficos.items()})
 print('assinaturas retiradas em %d verbetes: %s' % (len(set(alteracoes)), ', '.join(sorted(set(alteracoes)))))
+print('situação no dicionário atualizada em %d termos das resoluções: %s' % (len(atualizados), ', '.join(atualizados)))
 print('notas de escopo publicadas: %d de %d células preenchidas' % (len(notas_usadas), sum(1 for v in d['verbetes'] if clean(v['escopo']))))

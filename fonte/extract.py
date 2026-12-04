@@ -46,7 +46,15 @@ def repair(cell):
         return code
     return s(v)
 
-tw = wb1[' Árvore de domínio - ver 0.2']
+# a aba da árvore é achada pelo nome, sem depender de espaços; se houver mais de uma versão, vale a mais recente
+def aba_da_arvore(wb):
+    cand = [n for n in wb.sheetnames if 'rvore de dom' in n.lower()]
+    if not cand: sys.exit('Não achei a aba da árvore de domínio na planilha de seleção.')
+    def versao(n):
+        m = re.search(r'(\d+)[.,](\d+)', n)
+        return (int(m.group(1)), int(m.group(2))) if m else (0, 0)
+    return wb[max(cand, key=versao)]
+tw = aba_da_arvore(wb1)
 tree = []
 for i in range(5, tw.max_row + 1):
     code = repair(tw.cell(i, 1))
@@ -61,28 +69,7 @@ for i in range(5, tw.max_row + 1):
     })
 out['arvore'] = tree
 
-# esta aba é feita de fórmulas: lê os resultados gravados, e não o texto das fórmulas
-eq = openpyxl.load_workbook(F1, data_only=True)['Equilíbrio dos ramos']
-eqrows = []
-for i in range(3, eq.max_row + 1):
-    r = [s(eq.cell(i, j).value) for j in range(1, 9)]
-    if not r[0] or r[0].startswith('Critério'): continue
-    eqrows.append({'ramo': r[0], 'analise': num(r[1]), 'outras': num(r[2]),
-                   'equilibrio': num(r[3]), 'novos': num(r[4]), 'total': num(r[5]),
-                   'antes': num(r[6]), 'depois': num(r[7])})
-out['equilibrio'] = eqrows
-
-lr = wb1['Linhas retiradas']
-ret = []
-for i in range(3, lr.max_row + 1):
-    r = [s(lr.cell(i, j).value) for j in range(1, 6)]
-    if not r[1]: continue
-    ret.append({'linha': r[0], 'termo': r[1], 'classificacao': r[2], 'motivo': r[3], 'relacionado': r[4]})
-out['retiradas'] = ret
-
-lm = wb1['Leia-me']
-out['leiame1'] = [{'t': s(lm.cell(i,1).value), 'd': s(lm.cell(i,2).value)}
-                  for i in range(1, lm.max_row+1) if s(lm.cell(i,1).value) or s(lm.cell(i,2).value)]
+# As abas "Equilíbrio dos ramos", "Linhas retiradas" e "Leia-me" são material de trabalho: não são lidas.
 
 # ---------- FILE 2 ----------
 wb2 = openpyxl.load_workbook(F2, data_only=True)
@@ -148,9 +135,6 @@ for row in dx.iter_rows(min_row=2, values_only=True):
                  'resolucoes': s(row[5]).replace('.0',''), 'convergencia': s(row[6])})
 out['cruzamento'] = cruz
 
-lm2 = wb2['Leia-me']
-out['leiame2'] = [{'t': s(lm2.cell(i,2).value), 'd': s(lm2.cell(i,3).value)}
-                  for i in range(1, lm2.max_row+1) if s(lm2.cell(i,2).value) or s(lm2.cell(i,3).value)]
 
 sin = wb2['Síntese']
 sintese = []

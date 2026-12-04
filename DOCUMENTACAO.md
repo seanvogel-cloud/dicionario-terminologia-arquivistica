@@ -26,6 +26,7 @@ As planilhas são a fonte oficial do dicionário. Tudo o que está em `index.htm
 | `fonte/app_tpl.html` | modelo do app: toda a aparência (CSS) e todo o comportamento (JavaScript) | **sim** |
 | `fonte/atualizacoes.json` | histórico de atualizações mostrado no app | **sim** |
 | `fonte/notas_de_escopo.json` | notas de escopo publicadas nos verbetes | **sim** |
+| `fonte/equivalencias.json` | verbetes que mudaram de nome e ainda aparecem com o nome antigo na árvore | **sim** |
 | `fonte/extract.py` | lê as duas planilhas e grava `fonte/dados.json` | sim |
 | `fonte/build_data.py` | transforma `dados.json` nos arquivos de dados do app | sim |
 | `fonte/build_site.py` | monta o site na raiz do repositório | sim |
@@ -88,6 +89,12 @@ e abra `http://localhost:8000/` no navegador.
 
 **Atenção aos códigos da árvore.** Na aba da árvore, o Excel converteu códigos em datas (`1.1` virou 01/01/2026, `2.3.1` virou uma data com ano). O `extract.py` reconstrói o código a partir do dia, do mês e, quando o formato da célula mostra ano, do ano. Para evitar o problema na origem, formate a coluna de códigos como **Texto** antes de digitar.
 
+**Abas que podem faltar.** O `extract.py` só precisa da `Plan1` e da aba da árvore (achada pelo nome; se houver mais de uma versão, vale a mais recente). As demais abas da planilha de seleção não são lidas.
+
+**Verbete que muda de nome.** Quando a equipe troca o nome de um verbete na `Plan1` e a árvore ainda traz o nome antigo, registre a troca em `fonte/equivalencias.json` (nome atual → nome antigo). O verbete continua ligado ao nó da árvore, e a ficha de cada nome aponta para o outro. Atualizada a árvore, apague a linha. O `build_data.py` para se o arquivo citar um verbete que não existe na planilha.
+
+**Situação no dicionário.** A planilha de diagnóstico foi feita com uma versão anterior do dicionário. Ao gerar os dados, o termo das resoluções que hoje é verbete deixa de aparecer como "Não consta": passa a "Verbete" (se tem posição na árvore) ou "Sem posição na árvore". O encaminhamento não é alterado; ele depende de nova análise da Câmara Técnica.
+
 ### Planilha de diagnóstico das resoluções
 
 | Aba | Uso no app |
@@ -130,11 +137,12 @@ Um único objeto, `window.CORE`, com listas em formato compacto (cada registro �
 |---|---|---|
 | `ramos` | os 8 ramos | `{n, nome}` |
 | `arvore` | 161 nós | código, termo, ramo, classificação, (vazio) |
-| `verbetes` | 162 verbetes | as dez colunas da `Plan1`, na mesma ordem; a nota de escopo vem tratada e a análise vem vazia |
+| `verbetes` | 168 verbetes | as dez colunas da `Plan1`, na mesma ordem; a nota de escopo vem tratada e a análise vem vazia |
 | `resolucoes` | 60 resoluções | número, data, ementa, situação, anexo, (vazio), tem terminologia, ocorrências, onde, (vazio) |
 | `termos` | 1.491 termos | termo, ramo, anel, ocorrências, nº de resoluções, resoluções, convergência, redações, DBTA, seleção, código na árvore, indicadores formais, encaminhamento, (vazio), prévia da definição |
 | `cruz` | cruzamento dicionário × Conarq | |
 | `kpis`, `graficos` | números e gráficos do *Início* | |
+| `equiv` | verbetes que mudaram de nome | nome atual (sem acentos nem maiúsculas) → nome antigo |
 
 `data/ocorrencias.json` traz uma lista por definição encontrada: termo, como aparece, definição, resolução, documento, local, tipo, anel, termo superordenado, os cinco indicadores formais (repete o termo, inicia por artigo ou verbo, mais de um período, contém exemplos, formulação negativa), extensão em palavras, (vazio), outras denominações, fonte citada, relações e (vazio) (índices `O_` no modelo). As posições marcadas como vazias eram anotações de trabalho.
 

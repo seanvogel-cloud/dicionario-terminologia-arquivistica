@@ -1,6 +1,18 @@
 [
   {
     "data": "2026-12-04",
+    "versao": "0.5",
+    "titulo": "Dicionário atualizado pela planilha de dezembro",
+    "itens": [
+      "O dicionário passa a ter 168 verbetes, com os termos, as propostas de definição e as notas de escopo da versão mais recente da planilha da Câmara Técnica.",
+      "Verbetes novos: confidencialidade, descarte, desclassificação, divulgação, pacote de informação para submissão e processo (dinâmica contínua).",
+      "Os gêneros documentais passam a se chamar documentação audiovisual, iconográfica, sonora e em multimídia; fundo passa a fundo arquivístico e identificação, a identificação arquivística.",
+      "Os termos das resoluções do Conarq que agora são verbetes aparecem com a situação atualizada."
+    ],
+    "sugestoes": []
+  },
+  {
+    "data": "2026-12-04",
     "versao": "0.4",
     "titulo": "Sugestões, novo visual e apps para Android e iPhone",
     "itens": [
