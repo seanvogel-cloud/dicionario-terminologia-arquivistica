@@ -12,7 +12,7 @@ struct TelaWeb: UIViewRepresentable {
         let configuracao = WKWebViewConfiguration()
         configuracao.setURLSchemeHandler(Conteudo(), forURLScheme: Conteudo.esquema)
         // o conteúdo reconhece que está dentro do app por esta marca
-        configuracao.applicationNameForUserAgent = "DTA-App/1.0"
+        configuracao.applicationNameForUserAgent = "DTA-App/0.4"
 
         let web = WKWebView(frame: .zero, configuration: configuracao)
         web.navigationDelegate = context.coordinator

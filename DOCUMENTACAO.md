@@ -227,13 +227,13 @@ iPhone: abra `ios/Terminologia.xcodeproj` no Xcode (em um Mac) e escolha *Produc
 - *Google Play:* conta de desenvolvedor do Google (taxa única); criar a chave de assinatura definitiva e gerar o pacote com `./gradlew bundleRelease`.
 - *App Store:* conta de desenvolvedor da Apple (anual) e um Mac com Xcode; informar a equipe em *Signing & Capabilities* e enviar por *Product › Archive*.
 - O identificador `io.github.seanvogelcloud.terminologia` pode ser trocado antes da primeira publicação (por exemplo, por um do domínio da instituição). Depois de publicado, não muda mais.
-- A cada versão nova, aumente `versionCode` e `versionName` (Android, em `app/build.gradle.kts`) e *Version* e *Build* (iPhone, no Xcode).
+- A versão dos apps acompanha a do `fonte/atualizacoes.json`. A cada versão nova, mude `versionName` e aumente `versionCode` (Android, em `app/build.gradle.kts`) e mude *Version* e aumente *Build* (iPhone, no Xcode; no arquivo do projeto são `MARKETING_VERSION` e `CURRENT_PROJECT_VERSION`).
 
 Os ícones dos dois apps são gerados pelo mesmo `python3 fonte/make_icons.py icons`.
 
 ## Histórico de atualizações
 
-`fonte/atualizacoes.json` é uma lista; cada entrada tem `data` (AAAA-MM-DD), `titulo`, `itens` (lista de frases) e `sugestoes` (números das *Issues* atendidas). A ordem no arquivo não importa: o app mostra da mais recente para a mais antiga. A data da entrada mais recente aparece na tela *Sobre*.
+`fonte/atualizacoes.json` é uma lista; cada entrada tem `data` (AAAA-MM-DD), `titulo`, `itens` (lista de frases) e `sugestoes` (números das *Issues* atendidas), e pode ter `versao` (por exemplo, `"0.4"`). A versão da entrada mais recente é a versão do aplicativo: aparece na tela *Sobre* e, em cada entrada que a tiver, no histórico. A ordem no arquivo não importa: o app mostra da mais recente para a mais antiga. A data da entrada mais recente aparece na tela *Sobre*.
 
 ## Exportar as sugestões
 

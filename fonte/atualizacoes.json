@@ -1,6 +1,7 @@
 [
   {
     "data": "2026-12-04",
+    "versao": "0.4",
     "titulo": "Sugestões, novo visual e apps para Android e iPhone",
     "itens": [
       "O app passa a receber sugestões: novo termo, alteração de verbete, posição na árvore e correção.",

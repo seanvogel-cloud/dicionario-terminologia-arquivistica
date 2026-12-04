@@ -841,7 +841,7 @@ function vSobre(){
   }
   h+='<section class="sec"><div class="card fields"><div class="field"><p>Aplicativo desenvolvido pela <b>Câmara Técnica de Terminologia Arquivística</b>. '+
     'Reúne o dicionário em construção, a árvore de domínio que organiza os termos e as definições encontradas nas resoluções do Conarq.</p></div>'+
-    (ATUAL.length?'<p class="note">Dados atualizados em '+dataBR(ATUAL[0].data)+'.</p>':'')+'</div></section>';
+    (ATUAL.length?'<p class="note">'+(ATUAL[0].versao?'Versão '+esc(ATUAL[0].versao)+' do aplicativo. ':'')+'Dados atualizados em '+dataBR(ATUAL[0].data)+'.</p>':'')+'</div></section>';
   h+='<section class="sec"><div class="sec-h"><h3>O que você encontra</h3></div><div class="facts">'+
     [['arvore','Árvore de domínio','Os termos organizados em 8 ramos',C.arvore.length-8],
      ['dicionario','Dicionário','Verbetes com proposta de definição',C.verbetes.length],
@@ -1160,7 +1160,7 @@ function vSugestoes(){
   }
   h+='</section><section class="sec"><div class="sec-h"><h3>Atualizações do dicionário</h3></div>';
   h+=ATUAL.length?'<div class="list">'+ATUAL.map(function(u){
-    return '<div class="card upd"><time>'+dataBR(u.data)+'</time><h4>'+esc(u.titulo)+'</h4><ul>'+(u.itens||[]).map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul>'+
+    return '<div class="card upd"><time>'+dataBR(u.data)+(u.versao?' · versão '+esc(u.versao):'')+'</time><h4>'+esc(u.titulo)+'</h4><ul>'+(u.itens||[]).map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul>'+
       ((u.sugestoes||[]).length?'<p class="note" style="margin-top:8px">Sugestões atendidas: '+u.sugestoes.map(function(n){
         return '<a class="btn-link" href="'+gh+'/'+n+'" target="_blank" rel="noopener">#'+n+'</a>';}).join(', ')+'</p>':'')+'</div>';
   }).join('')+'</div>':'<p class="note">Ainda não há atualizações registradas.</p>';
