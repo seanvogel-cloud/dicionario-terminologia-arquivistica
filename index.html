@@ -663,7 +663,7 @@ function nodes(parent,lvl){
 }
 function vArvore(){
   var allOpen=C.ramos.every(function(r){return st.open['R'+r.n];});
-  return '<div class="sec-h" style="margin-bottom:4px"><p class="note" style="max-width:52ch">Cada termo ocupa uma só posição. As remissivas aparecem junto do termo para o qual remetem. '+
+  return '<div class="sec-h" style="margin-bottom:4px"><p class="note" style="max-width:52ch">Versão 0.3. Cada termo ocupa uma só posição. As remissivas aparecem junto do termo para o qual remetem. '+
     'Toque no nome para abrir a ficha.</p><button class="btn-link" data-tree="'+(allOpen?'close':'open')+'">'+(allOpen?'Fechar todos':'Abrir todos')+'</button></div>'+
     C.ramos.map(function(r){ var op=!!st.open['R'+r.n], c=RAMOCOUNT[r.n]||0;
       return '<div class="folder'+(op?' open':'')+'" style="'+rc(r.n)+'" id="ramo-'+r.n+'"><button class="fhead" data-tog="R'+r.n+'" aria-expanded="'+op+'">'+

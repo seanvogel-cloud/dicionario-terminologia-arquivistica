@@ -2,7 +2,7 @@
 
 Aplicativo desenvolvido pela **Câmara Técnica de Terminologia Arquivística**, para celular (Android e iPhone) e computador. Reúne:
 
-- a **árvore de domínio** da Arquivologia (8 ramos, 172 nós);
+- a **árvore de domínio** da Arquivologia (versão 0.3, 8 ramos, 172 nós);
 - o **dicionário em construção** (168 verbetes);
 - o **diagnóstico da terminologia nas resoluções do Conarq** (60 resoluções, 2.085 ocorrências, 1.491 termos);
 - uma **ficha de sugestão**, para propor termos, alterações e correções, e o **histórico de atualizações** do dicionário.

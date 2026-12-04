@@ -111,7 +111,7 @@ Assim, uma planilha nova nunca é sobrescrita por um ajuste antigo. Quando a pla
 - `incluir`: cria um nó, sob o nó indicado em `sob` (pelo nome) ou direto no ramo indicado em `ramo`.
 - `remissivas`: liga um verbete que só remete a outro ao nó desse outro, sem criar nó novo (em `no` vai o nome do nó, ou dos nós).
 
-Depois disso os códigos são refeitos: os irmãos ficam em ordem alfabética e a numeração é contínua (os quatro sub-ramos do ramo 6 mantêm a ordem da planilha). Os códigos que o diagnóstico das resoluções traz são convertidos para a numeração nova.
+A árvore que resulta dessas mudanças é a **versão 0.3** (a aba da planilha ainda é a 0.2). Depois delas os códigos são refeitos: os irmãos ficam em ordem alfabética e a numeração é contínua (os quatro sub-ramos do ramo 6 mantêm a ordem da planilha). Os códigos que o diagnóstico das resoluções traz são convertidos para a numeração nova.
 
 **`diagnostico`**: encaminhamentos validados que fogem à regra geral (veja abaixo).
 
