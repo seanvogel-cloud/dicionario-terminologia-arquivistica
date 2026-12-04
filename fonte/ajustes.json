@@ -1,0 +1,334 @@
+{
+  "_leia": "Ajustes validados que ainda não estão na planilha. Cada ajuste de verbete só é aplicado se o texto da planilha ainda for igual ao campo \"de\"; se a planilha já trouxer o texto de \"para\", o ajuste é ignorado; se trouxer outro texto, vale a planilha e o build_data.py avisa. Quando a planilha incorporar um ajuste, apague-o daqui. Campos: termo (como está na planilha), campo (proposta, classificacao, outras, ver_tambem ou termo), de, para.",
+  "verbetes": [
+    {
+      "termo": "Arquivo (Fundo)",
+      "campo": "proposta",
+      "de": "Ver Fundo Arquivístico\nConjunto de documentos produzidos e acumulados por uma entidade coletiva, pública ou privada, pessoa ou família, no desempenho de suas atividades, independentemente da natureza do suporte.",
+      "para": "Ver Fundo Arquivístico"
+    },
+    {
+      "termo": "Classificação Arquivística",
+      "campo": "proposta",
+      "de": "É uma função arquivística que consiste na determinação de grupos ou categorias em uma estrutura hierárquica para a distribuição dos documentos, de uma forma lógica e padronizada, para facilitar o acesso, manter o vínculo arquivístico e fundamentar as outras funções arquivísticas.",
+      "para": "Função arquivística que consiste na determinação de grupos ou categorias em uma estrutura hierárquica para a distribuição dos documentos, de uma forma lógica e padronizada, a fim de facilitar o acesso, manter o vínculo arquivístico e fundamentar as outras funções arquivísticas."
+    },
+    {
+      "termo": "Completeza",
+      "campo": "proposta",
+      "de": "Grau em que o documento contém elementos necessários para representar adequadamente a ação registrada.",
+      "para": "Atributo do documento arquivístico que consiste na presença de todos os elementos intrínsecos e extrínsecos exigidos pela organização produtora e pelo sistema jurídico-administrativo a que pertence, de maneira a ser capaz de gerar consequências."
+    },
+    {
+      "termo": "Confidencialidade",
+      "campo": "proposta",
+      "de": "Propriedade de restringir acesso à informação a pessoas autorizadas.",
+      "para": "Propriedade de dados ou informações cujo acesso é restrito a pessoas autorizadas."
+    },
+    {
+      "termo": "Conservação",
+      "campo": "proposta",
+      "de": "É um conjunto de ações estabilizadoras que visam desacelerar o processo deterioração e danos em documentos,  por meio de adequado controle ambiental e/ou tratamento físico e/ou químico. É uma das abordagens da preservação.",
+      "para": "Conjunto de ações estabilizadoras que visam desacelerar o processo de deterioração e danos em documentos, por meio de adequado controle ambiental e/ou tratamento físico e/ou químico."
+    },
+    {
+      "termo": "desclassificação",
+      "campo": "proposta",
+      "de": "",
+      "para": "Ato pelo qual a autoridade competente libera à consulta, no todo ou em parte, documento anteriormente sujeito a grau de sigilo."
+    },
+    {
+      "termo": "Diagnóstico Arquivístico",
+      "campo": "proposta",
+      "de": "Levantamento de informações relacionadas ao tratamento dos arquivos da instituição, a fim de indicar possibilidades de intervenções para melhorias do que foi identificado.",
+      "para": "Levantamento e análise de informações relacionadas ao tratamento dos arquivos de uma instituição, a fim de indicar possibilidades de intervenção para sua melhoria."
+    },
+    {
+      "termo": "Documentação audiovisual",
+      "campo": "proposta",
+      "de": "Gênero documental que utiliza como linguagem básica o registro da informação por imagens em movimento com ou sem som agregado.",
+      "para": "Gênero documental que utiliza como linguagem básica a imagem em movimento, com ou sem som agregado."
+    },
+    {
+      "termo": "Documentação iconográfica",
+      "campo": "proposta",
+      "de": "Gênero documental que utiliza como linguagem básica a imagem fixa, seja impressa ou desenhada.",
+      "para": "Gênero documental que utiliza como linguagem básica a imagem fixa, impressa, desenhada ou fotografada."
+    },
+    {
+      "termo": "Documentação sonora",
+      "campo": "proposta",
+      "de": "Gênero documental que utiliza como linguagem básica o som. Também chamada documentação fonográfica.",
+      "para": "Gênero documental que utiliza como linguagem básica o som."
+    },
+    {
+      "termo": "Fundo Arquivístico",
+      "campo": "proposta",
+      "de": "Ver Arquivo (Fundo)\nConjunto de documentos produzidos e acumulados organicamente por uma entidade coletiva, pública ou privada, pessoa física ou família, no desempenho de suas atividades, independentemente da natureza do suporte.",
+      "para": "Conjunto de documentos produzidos e acumulados organicamente por uma entidade coletiva, pública ou privada, pessoa física ou família, no desempenho de suas atividades, independentemente da natureza do suporte."
+    },
+    {
+      "termo": "fundo aberto",
+      "campo": "proposta",
+      "de": "Fundo arquivístico aberto\nFundo ao qual podem ser acrescentados novos documentos em função do fato de a entidade produtora continuar em atividade",
+      "para": "Fundo ao qual podem ser acrescentados novos documentos em função do fato de a entidade produtora continuar em atividade."
+    },
+    {
+      "termo": "fundo fechado",
+      "campo": "proposta",
+      "de": "Fundo arquivístico fechado\nFundo que, não recebe acréscimos de documentos, em função de a entidade produtora não se encontrar mais em atividade",
+      "para": "Fundo que não recebe acréscimos de documentos, em função de a entidade produtora não se encontrar mais em atividade."
+    },
+    {
+      "termo": "Guia",
+      "campo": "proposta",
+      "de": "Instrumento de pesquisa que oferece informações gerais sobre fundos e coleções existentes em uma ou mais unidades de arquivo ou instituições arquivística.",
+      "para": "Instrumento de pesquisa que oferece informações gerais sobre fundos e coleções existentes em uma ou mais unidades de arquivo ou instituições arquivísticas."
+    },
+    {
+      "termo": "Item Documental",
+      "campo": "proposta",
+      "de": "Menor unidade arquivística intelectualmente indivisível, integrante de dossiê ou processo.",
+      "para": "Menor unidade documental, intelectualmente indivisível, integrante de dossiê ou processo."
+    },
+    {
+      "termo": "Juntada",
+      "campo": "proposta",
+      "de": "É a união de um processo a outro, ou de um documento a um processo. Pode ser feita por apensação ou por anexação.",
+      "para": "União de um processo a outro, ou de um documento a um processo."
+    },
+    {
+      "termo": "Ordenação",
+      "campo": "proposta",
+      "de": "Operação de disposição metódica dos documentos no interior das séries para sua disposição em unidades de arquivamento, segundo critério previamente definido, com a finalidade de conservá-los e recuperá-los.",
+      "para": "Operação de disposição metódica dos documentos no interior das séries, segundo critério previamente definido, com a finalidade de conservá-los e recuperá-los."
+    },
+    {
+      "termo": "Pacote de Informação para Submissão",
+      "campo": "proposta",
+      "de": "Pacote de informação submetido ao repositório pelo produtor, constituído pela informação de conteúdo e pelos metadados atribuídos pelo produtor, para construção ou atualização de um ou mais Pacotes de Informação para Arquivamento/AIP e/ou da informação descritiva associada.",
+      "para": "Pacote de informação submetido ao repositório pelo produtor, constituído pela informação de conteúdo e pelos metadados atribuídos pelo produtor, para construção ou atualização de um ou mais pacotes de informação para arquivamento e/ou da informação descritiva associada."
+    },
+    {
+      "termo": "Preservação",
+      "campo": "proposta",
+      "de": "Função arquivística composta pelo conjunto de princípios, políticas, normas e estratégias voltados para prolongar a existência de um documento ou objeto, mantendo sua integridade física e/ou lógica ao longo do tempo, bem como as tecnologias que permitem seu processamento, recuperação, acesso e contexto.",
+      "para": "Função arquivística que compreende o conjunto de princípios, políticas, normas e estratégias voltados para prolongar a existência de um documento ou objeto, mantendo sua integridade física e/ou lógica ao longo do tempo, bem como as tecnologias que permitem seu processamento, recuperação e acesso."
+    },
+    {
+      "termo": "Produção",
+      "campo": "proposta",
+      "de": "Função arquivistica que se refere ao controle da criação dos documentos arquivísticos, a partir de normas, conteúdo, modelos, tramitação e formatos pré-definidos, evitando perda de tempo e de eficiência na gestão, recuperação e preservação desses documentos.",
+      "para": "Função arquivística que consiste no controle da criação dos documentos arquivísticos, a partir de normas, conteúdo, modelos, tramitação e formatos predefinidos, evitando perda de tempo e de eficiência na gestão, recuperação e preservação desses documentos."
+    },
+    {
+      "termo": "Restauração",
+      "campo": "proposta",
+      "de": "Conjunto de procedimentos específicos para recuperação e reforço de documentos deteriorados e danificados. É uma das abordagens da preservação.",
+      "para": "Conjunto de procedimentos específicos para recuperação e reforço de documentos deteriorados e danificados."
+    },
+    {
+      "termo": "Sistema de arquivos",
+      "campo": "proposta",
+      "de": "Conjunto de unidades de arquivo institucional ou de instituições arquivísticas que, independentemente da posição que ocupam nas respectivas estruturas administrativas, funcionam de modo integrado e articulado na persecução de objetivos comuns.",
+      "para": "Conjunto de unidades de arquivo ou de instituições arquivísticas que, independentemente da posição que ocupam nas respectivas estruturas administrativas, funcionam de modo integrado e articulado na persecução de objetivos comuns."
+    },
+    {
+      "termo": "desclassificação",
+      "campo": "ver_tambem",
+      "de": "",
+      "para": "Classificação de Segurança"
+    },
+    {
+      "termo": "Documentação sonora",
+      "campo": "outras",
+      "de": "",
+      "para": "Documentação fonográfica"
+    },
+    {
+      "termo": "Descarte",
+      "campo": "classificacao",
+      "de": "Coisa",
+      "para": "Operação"
+    },
+    {
+      "termo": "Juntada",
+      "campo": "classificacao",
+      "de": "Ação",
+      "para": "Operação"
+    },
+    {
+      "termo": "Guia",
+      "campo": "classificacao",
+      "de": "Coisa",
+      "para": "Tipo/Espécie"
+    },
+    {
+      "termo": "Registro de entrada de documentos",
+      "campo": "classificacao",
+      "de": "Coisa",
+      "para": "Instrumento"
+    },
+    {
+      "termo": "Acondionamento",
+      "campo": "termo",
+      "de": "Acondionamento",
+      "para": "Acondicionamento"
+    },
+    {
+      "termo": "Documentação em multimidia",
+      "campo": "termo",
+      "de": "Documentação em multimidia",
+      "para": "Documentação em multimídia"
+    }
+  ],
+  "arvore": {
+    "_leia": "Mudanças na árvore de domínio. \"renomear\" troca o nome de um nó; \"incluir\" cria um nó sob o nó indicado em \"sob\" (pelo nome) ou diretamente no ramo indicado em \"ramo\". Depois disso os códigos são refeitos em ordem alfabética entre irmãos. Um item é ignorado se a árvore da planilha já estiver com o nome novo ou já tiver o nó. \"remissivas\" liga um verbete que só remete a outro (ou que designa o próprio ramo) ao nó em que ele fica na árvore, sem criar nó novo: em \"no\" vai o nome do nó (ou dos nós). Todo verbete precisa estar na árvore: como nó ou como remissiva.",
+    "renomear": [
+      {
+        "de": "Arquivo (Fundo)",
+        "para": "Fundo Arquivístico"
+      },
+      {
+        "de": "Documento audiovisual",
+        "para": "Documentação audiovisual"
+      },
+      {
+        "de": "Documento iconográfico",
+        "para": "Documentação iconográfica"
+      },
+      {
+        "de": "Documento Sonoro",
+        "para": "Documentação sonora"
+      },
+      {
+        "de": "Identificação",
+        "para": "Identificação arquivística"
+      }
+    ],
+    "incluir": [
+      {
+        "termo": "Acondicionante",
+        "ramo": "2"
+      },
+      {
+        "termo": "Arquivo comunitário",
+        "sob": "Fundo Arquivístico"
+      },
+      {
+        "termo": "Documentação em multimídia",
+        "sob": "Documento arquivístico"
+      },
+      {
+        "termo": "Pacote de Informação para Submissão",
+        "sob": "Pacote de Informação (OAIS)"
+      },
+      {
+        "termo": "Descarte",
+        "ramo": "4"
+      },
+      {
+        "termo": "desclassificação",
+        "ramo": "4"
+      },
+      {
+        "termo": "Juntada",
+        "ramo": "4"
+      },
+      {
+        "termo": "Guia",
+        "sob": "instrumento de pesquisa"
+      },
+      {
+        "termo": "Registro de entrada de documentos",
+        "ramo": "5"
+      },
+      {
+        "termo": "Completeza",
+        "sob": "Propriedades e qualidades"
+      },
+      {
+        "termo": "Confidencialidade",
+        "sob": "Propriedades e qualidades"
+      }
+    ],
+    "remissivas": [
+      {
+        "termo": "Administração de documentos",
+        "no": [
+          "Gestão Arquivística de Documentos"
+        ]
+      },
+      {
+        "termo": "Gestão de documentos",
+        "no": [
+          "Gestão Arquivística de Documentos"
+        ]
+      },
+      {
+        "termo": "Arquivo (Fundo)",
+        "no": [
+          "Fundo Arquivístico"
+        ]
+      },
+      {
+        "termo": "Arquivo Federal",
+        "no": [
+          "Arquivo nacional"
+        ]
+      },
+      {
+        "termo": "Cadeia de custódia",
+        "no": [
+          "Cadeia de custódia ininterrupta"
+        ]
+      },
+      {
+        "termo": "Classificação",
+        "no": [
+          "Classificação Arquivística",
+          "Classificação de Segurança"
+        ]
+      },
+      {
+        "termo": "Criação",
+        "no": [
+          "Produção"
+        ]
+      },
+      {
+        "termo": "Divulgação",
+        "no": [
+          "Difusão"
+        ]
+      },
+      {
+        "termo": "Princípio de respeito aos fundos",
+        "no": [
+          "Princípio da proveniência"
+        ]
+      },
+      {
+        "termo": "Sigilo",
+        "no": [
+          "Restrição de Acesso"
+        ]
+      },
+      {
+        "termo": "Processo (dinâmica contínua)",
+        "no": [
+          "PROCESSOS"
+        ]
+      }
+    ]
+  },
+  "diagnostico": {
+    "_leia": "Encaminhamentos validados que fogem à regra geral (termo que é verbete com posição na árvore: \"Harmonizar\" se as resoluções trazem definições distintas, \"Cotejar com a norma\" nos demais casos, \"Anel afim\" para o anel afim). A chave é o termo como está no diagnóstico.",
+    "preservação": {
+      "encaminhamento": "Harmonizar"
+    },
+    "restauração": {
+      "encaminhamento": "Harmonizar"
+    }
+  }
+}

@@ -266,6 +266,11 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .open>.fhead .chev,.chev.open{transform:rotate(180deg)}
 .fbody{border-top:1px solid var(--line);padding:4px 0 6px}
 .node{position:relative}
+.nrem{display:flex;flex-wrap:wrap;gap:4px 12px;padding:0 10px 9px 46px;font-size:13.5px;color:var(--muted)}
+.nrem::before{content:"Remissivas:";font-weight:600}
+.nrem.raiz{padding-left:14px}
+.nrem.raiz::before{content:"Termo que designa o ramo:"}
+.nrem .btn-link{font-size:13.5px;white-space:normal;text-align:left}
 .nrow{display:flex;align-items:center;gap:4px;padding-right:8px}
 .nopen{flex:1;min-width:0;display:flex;align-items:baseline;gap:10px;padding:10px 6px 10px 0;text-align:left}
 .ncode{font-family:var(--ff-type);font-variant-numeric:tabular-nums;font-size:13px;font-weight:600;color:var(--muted);flex:none;min-width:44px;text-align:right}
@@ -424,7 +429,7 @@ function cap(s){s=String(s||'');return s.charAt(0).toUpperCase()+s.slice(1);}
 
 /* ---------- índices ---------- */
 var A_COD=0,A_TERMO=1,A_RAMO=2,A_CLASS=3,A_OBS=4;
-var V_TERMO=0,V_PROP=1,V_DEFS=2,V_FONTE=3,V_CLASS=4,V_OUTRAS=5,V_ESCOPO=6,V_GRAM=7,V_LING=8,V_ANAL=9;
+var V_TERMO=0,V_PROP=1,V_DEFS=2,V_FONTE=3,V_CLASS=4,V_OUTRAS=5,V_ESCOPO=6,V_GRAM=7,V_LING=8,V_ANAL=9,V_VER=10;
 var R_N=0,R_DATA=1,R_EMENTA=2,R_STATUS=3,R_ANEXO=4,R_TORIG=5,R_TVER=6,R_OC=7,R_ONDE=8,R_OBS=9;
 var T_TERMO=0,T_RAMO=1,T_ANEL=2,T_OC=3,T_NRES=4,T_RES=5,T_CONV=6,T_RED=7,T_DBTA=8,T_SEL=9,T_COD=10,T_IND=11,T_ENC=12,T_OBS=13,T_PREV=14;
 var O_TERMO=0,O_COMO=1,O_DEF=2,O_RES=3,O_DOC=4,O_LOCAL=5,O_TIPO=6,O_ANEL=7,O_SUP=8,
@@ -440,9 +445,17 @@ C.arvore.forEach(function(r){
   (ARVKIDS[p]=ARVKIDS[p]||[]).push(r);
   if(p!=='_'){ var rn=r[A_COD].split('.')[0]; RAMOCOUNT[rn]=(RAMOCOUNT[rn]||0)+1; }
 });
-/* verbetes que mudaram de nome: a árvore e as resoluções ainda trazem o nome antigo (fonte/equivalencias.json) */
+/* outras formas do nome de um verbete, usadas nas resoluções (fonte/equivalencias.json) */
 var EQ=C.equiv||{}, EQR={};
-Object.keys(EQ).forEach(function(k){ var o=nz(EQ[k]); EQR[o]=k; if(ARVN[o]&&!ARVN[k]) ARVN[k]=ARVN[o]; });
+Object.keys(EQ).forEach(function(k){ [].concat(EQ[k]).forEach(function(f){ var o=nz(f); EQR[o]=k; if(ARVN[o]&&!ARVN[k]) ARVN[k]=ARVN[o]; }); });
+/* remissivas: verbetes que ficam na árvore junto do termo para o qual remetem (fonte/ajustes.json) */
+var REMK={}, REMNO={};
+Object.keys(C.remete||{}).forEach(function(nome){ REMK[nz(nome)]=C.remete[nome];
+  C.remete[nome].forEach(function(c){ (REMNO[c]=REMNO[c]||[]).push(nome); }); });
+function remHtml(cod){
+  return REMNO[cod]?'<div class="nrem'+(String(cod).indexOf('.')<0?' raiz':'')+'">'+REMNO[cod].map(function(x){
+    return '<button class="btn-link" data-termo="'+esc(x)+'">'+esc(x)+'</button>';}).join('')+'</div>':'';
+}
 C.resolucoes.forEach(function(r){RESI[r[R_N]]=r;});
 C.cruz.forEach(function(r){CRUZI[nz(r[1])]=r;});
 C.termos.forEach(function(t){
@@ -452,6 +465,7 @@ C.termos.forEach(function(t){
 function ramoDe(nome){
   var k=nz(nome), a=ARVN[k], t=TERI[k];
   if(a) return a[A_COD].split('.')[0];
+  if(REMK[k]) return REMK[k][0].split('.')[0];
   if(t&&t[T_RAMO]) return t[T_RAMO];
   return '';
 }
@@ -623,18 +637,18 @@ function nodes(parent,lvl){
       '<button class="nopen" data-termo="'+esc(n[A_TERMO])+'"><span class="ncode">'+esc(cod)+'</span>'+
       '<span class="nname">'+esc(n[A_TERMO])+(sub?'<small>'+esc(sub)+'</small>':'')+'</span></button>'+
       (kids?'<button class="ntog'+(op?' open':'')+'" data-tog="'+esc(cod)+'" aria-expanded="'+op+'" aria-label="'+(op?'Fechar':'Abrir')+
-        ' subordinados de '+esc(n[A_TERMO])+'">'+kids.length+ico('baixo')+'</button>':'')+'</div>'+
+        ' subordinados de '+esc(n[A_TERMO])+'">'+kids.length+ico('baixo')+'</button>':'')+'</div>'+remHtml(cod)+
       (kids&&op?'<div class="nkids">'+nodes(cod,lvl+1)+'</div>':'')+'</div>';
   }).join('');
 }
 function vArvore(){
   var allOpen=C.ramos.every(function(r){return st.open['R'+r.n];});
-  return '<div class="sec-h" style="margin-bottom:4px"><p class="note" style="max-width:52ch">Versão 0.2. Cada termo ocupa uma só posição. '+
+  return '<div class="sec-h" style="margin-bottom:4px"><p class="note" style="max-width:52ch">Cada termo ocupa uma só posição. As remissivas aparecem junto do termo para o qual remetem. '+
     'Toque no nome para abrir a ficha.</p><button class="btn-link" data-tree="'+(allOpen?'close':'open')+'">'+(allOpen?'Fechar todos':'Abrir todos')+'</button></div>'+
     C.ramos.map(function(r){ var op=!!st.open['R'+r.n], c=RAMOCOUNT[r.n]||0;
       return '<div class="folder'+(op?' open':'')+'" style="'+rc(r.n)+'" id="ramo-'+r.n+'"><button class="fhead" data-tog="R'+r.n+'" aria-expanded="'+op+'">'+
         '<span class="rnum">'+r.n+'</span><span><span class="fn">'+esc(r.nome)+'</span><span class="fc">'+c+' '+pl(c,'termo','termos')+'</span></span>'+
-        '<span class="chev">'+ico('baixo')+'</span></button>'+(op?'<div class="fbody">'+nodes(r.n,0)+'</div>':'')+'</div>';
+        '<span class="chev">'+ico('baixo')+'</span></button>'+(op?'<div class="fbody">'+remHtml(r.n)+nodes(r.n,0)+'</div>':'')+'</div>';
     }).join('');
 }
 
@@ -736,6 +750,11 @@ function vBusca(){
 
 /* ---------- FICHA DO TERMO ---------- */
 function field(lbl,val,ref){ return val?'<div class="field"><div class="lbl">'+esc(lbl)+'</div><p'+(ref?' class="ref"':'')+'>'+esc(val)+'</p></div>':''; }
+function verTambem(s){
+  if(!s) return '';
+  return '<div class="field"><div class="lbl">Ver também</div><p>'+s.split(/;\s*/).map(function(x){
+    return (VERI[nz(x)]||ARVN[nz(x)]||TERI[nz(x)])?'<button class="btn-link" style="font-size:15.5px;white-space:normal" data-termo="'+esc(x)+'">'+esc(cap(x))+'</button>':esc(cap(x)); }).join(' · ')+'</p></div>';
+}
 function fact(lbl,val){ return val!==''&&val!=null?'<div class="fact"><span>'+esc(lbl)+'</span><b>'+val+'</b></div>':''; }
 function ocCard(o){
   var ind=[[O_REPETE,'Repete o termo'],[O_ARTIGO,'Começa com artigo ou verbo'],[O_PERIODOS,'Mais de um período'],
@@ -754,7 +773,8 @@ function ocCard(o){
 }
 function vTermo(nome){
   var k=nz(nome), t=TERI[k], v=VERI[k], a=ARVN[k], cz=CRUZI[k];
-  var cod=(a&&a[A_COD])||(t&&t[T_COD])||(cz&&cz[0])||'';
+  var rem=!a&&REMK[k]?REMK[k]:null;
+  var cod=(a&&a[A_COD])||(rem&&rem[0])||(t&&t[T_COD])||(cz&&cz[0])||'';
   var n=cod?cod.split('.')[0]:(t&&t[T_RAMO]!=='X'?t[T_RAMO]:'');
   var titulo=v?v[V_TERMO]:(t?t[T_TERMO]:(a?a[A_TERMO]:nome)), gram=v?(v[V_GRAM]||'').split('\n')[0]:'';
   if(!t&&!v&&!a) return '<p class="empty">Termo não encontrado na base.</p>';
@@ -762,21 +782,24 @@ function vTermo(nome){
     '<h2>'+esc(cap(titulo))+'</h2>'+(gram?'<p class="gram">'+esc(gram.toLowerCase())+'</p>':'')+
     '<div class="tags">'+(t?anelTag(t[T_ANEL])+encTag(t[T_ENC]):'')+(v?'<span class="tag dic">No dicionário</span>':'')+'</div></div>';
   if(v&&v[V_PROP]) h+='<div class="prop"><div class="lbl">'+ico('pena')+'Proposta de definição</div><p>'+esc(v[V_PROP])+'</p></div>';
-  if(!v&&EQR[k]&&VERI[EQR[k]]) h+='<section class="sec"><p class="note" style="font-size:15px">No dicionário, este termo passou a ser o verbete '+
+  if(!v&&EQR[k]&&VERI[EQR[k]]) h+='<section class="sec"><p class="note" style="font-size:15px">No dicionário, este termo corresponde ao verbete '+
     '<button class="btn-link" style="font-size:15px;white-space:normal" data-termo="'+esc(VERI[EQR[k]][V_TERMO])+'">'+esc(VERI[EQR[k]][V_TERMO])+'</button>.</p></section>';
-  var ka=v&&EQ[k]?nz(EQ[k]):'';
-  if(ka&&(TERI[ka]||ARVN[ka])) h+='<section class="sec"><p class="note" style="font-size:15px">Nome anterior, ainda usado '+
-    [ARVN[ka]?'na árvore de domínio':'',TERI[ka]?'nas resoluções do Conarq':''].filter(Boolean).join(' e ')+': <button class="btn-link" style="font-size:15px;white-space:normal" data-termo="'+esc(EQ[k])+'">'+esc(cap(EQ[k]))+'</button>.</p></section>';
+  var outras=v&&EQ[k]?[].concat(EQ[k]).filter(function(f){return TERI[nz(f)];}):[];
+  if(outras.length) h+='<section class="sec"><p class="note" style="font-size:15px">Nas resoluções do Conarq, aparece como '+outras.map(function(f){
+    return '<button class="btn-link" style="font-size:15px;white-space:normal" data-termo="'+esc(f)+'">'+esc(f.toLowerCase())+'</button>';}).join(' e ')+'.</p></section>';
   if(cod){
     var parts=cod.split('.'), path=[];
     for(var i=1;i<=parts.length;i++){ var c=parts.slice(0,i).join('.'), nd=ARVI[c]; if(nd) path.push([c,nd[A_TERMO]]); }
     h+='<section class="sec"><div class="sec-h"><h3>Onde fica na árvore</h3></div><div class="path">'+
       path.map(function(p,i){ var last=i===path.length-1, root=i===0;
         return (i?'<span class="arr">›</span>':'')+'<button class="pc'+(last?' here':'')+'" style="'+rc(n)+'" '+
-          (root?'data-ramo="'+n+'"':last?'disabled':'data-termo="'+esc(p[1])+'"')+'><span class="type">'+esc(p[0])+'</span>'+
+          (root?'data-ramo="'+n+'"':(last&&!rem)?'disabled':'data-termo="'+esc(p[1])+'"')+'><span class="type">'+esc(p[0])+'</span>'+
           esc(root?RAMO[n]:p[1])+'</button>';
       }).join('')+'</div>'+
-      (ARVKIDS[cod]?'<p class="note" style="margin:14px 0 8px">Termos subordinados</p><div class="path">'+ARVKIDS[cod].map(function(x){
+      (rem?'<p class="note" style="margin-top:10px;font-size:14.5px">'+(rem[0].indexOf('.')<0?'Na árvore, este termo corresponde ao próprio ramo.':
+        'Remissiva: na árvore, este termo fica junto de '+rem.map(function(c){ var nd=ARVI[c];
+          return '<button class="btn-link" style="white-space:normal" data-termo="'+esc(nd[A_TERMO])+'">'+esc(nd[A_TERMO])+'</button> ('+esc(c)+')'; }).join(' e ')+'.')+'</p>':'')+
+      (ARVKIDS[cod]&&!rem?'<p class="note" style="margin:14px 0 8px">Termos subordinados</p><div class="path">'+ARVKIDS[cod].map(function(x){
         return '<button class="pc" data-termo="'+esc(x[A_TERMO])+'"><span class="type">'+esc(x[A_COD])+'</span>'+esc(x[A_TERMO])+'</button>';}).join('')+'</div>':'')+
       '</section>';
   }
@@ -792,7 +815,7 @@ function vTermo(nome){
   if(v){
     h+='<section class="sec"><div class="sec-h"><h3>Verbete do dicionário</h3></div><div class="card fields">'+
       field('Definições recolhidas',v[V_DEFS])+field('Fonte',v[V_FONTE],1)+field('Classificação',v[V_CLASS])+
-      field('Outras denominações',v[V_OUTRAS])+field('Nota de escopo',v[V_ESCOPO])+field('Gramática',v[V_GRAM])+
+      field('Outras denominações',v[V_OUTRAS])+verTambem(v[V_VER])+field('Nota de escopo',v[V_ESCOPO])+field('Gramática',v[V_GRAM])+
       field('Em outras línguas',v[V_LING])+'</div></section>';
   }
   if(t){

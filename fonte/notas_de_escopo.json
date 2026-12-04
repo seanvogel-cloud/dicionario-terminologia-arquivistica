@@ -5,7 +5,7 @@
   "Acondionamento": "A segunda acepção de acondicionamento registrada nos dicionários é representada pelo termo acondicionante.",
   "Administração de documentos": "Corresponde a gestão de documentos, que é o termo aceito.",
   "Arquivista": "No Brasil, conforme a Lei nº 6.546/1978, o exercício da profissão de arquivista é restrito aos profissionais com curso superior em Arquivologia e com registro no órgão competente.",
-  "Arquivo (Instituição ou Serviço)": "A nomenclatura quanto a instituição, serviço, setor, sessão varia de instituição para instituição.",
+  "Arquivo (Instituição ou Serviço)": "A nomenclatura quanto a instituição, serviço, setor, seção varia de instituição para instituição.",
   "arquivo central": "Também chamado arquivo geral. Em alguns países, a expressão designa o arquivo nacional.",
   "Arquivo Público": "A definição reúne as duas acepções do termo.",
   "Autenticação": "A acepção de verificação da identidade de usuário, sistema ou entidade para controle de acesso é pouco frequente na literatura arquivística e não foi adotada.",
@@ -46,5 +46,8 @@
   "Restrição de Acesso": "Podem ser graus (reservado, secreto e ultrassecreto) e em fase preparatória, cujo uso é restrito aos órgãos públicos, mas podem ser ainda, dentre outras previstas em legislação, sigilo quanto a informações pessoais, sigilo bancário, sigilo fiscal, segredo de justiça, sigilo telefônico, sigilo industrial etc.",
   "seleção": "A amostragem é uma das técnicas de seleção (DBTA, p. 22).",
   "Série": "A definição integra, de forma complementar, duas perspectivas: a série como subdivisão do quadro de arranjo e como conjunto de unidades documentais produzidas de forma continuada na mesma atividade.",
-  "termo de eliminação": "Nomenclatura utilizada no Art. 4º e no Anexo III da Resolução 40/2014-Conarq, Termo de Eliminação de Documentos."
+  "termo de eliminação": "Nomenclatura utilizada no Art. 4º e no Anexo III da Resolução 40/2014-Conarq, Termo de Eliminação de Documentos.",
+  "Metadado": "A definição segue o texto do Glossário da CTDE.",
+  "Restauração": "É uma das abordagens da preservação.",
+  "Juntada": "Pode ser feita por apensação ou por anexação."
 }

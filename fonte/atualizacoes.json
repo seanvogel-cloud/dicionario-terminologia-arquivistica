@@ -1,6 +1,20 @@
 [
   {
     "data": "2026-12-04",
+    "versao": "0.6",
+    "titulo": "Reanálise aplicada: árvore, definições e ligação com as resoluções",
+    "itens": [
+      "Todo verbete passa a ter posição na árvore de domínio: 11 termos entraram como nós novos e as remissivas aparecem junto do termo para o qual remetem.",
+      "Fundo arquivístico passa a ser o termo preferido; arquivo (fundo) remete a ele.",
+      "Os nós dos gêneros documentais e de identificação arquivística receberam os nomes novos, e os códigos da árvore foram refeitos em ordem alfabética.",
+      "22 propostas de definição receberam os ajustes de redação da conferência pela ISO 704 e pela ABNT NBR 13789.",
+      "As remissões \"Ver também\" saíram do texto das definições e ganharam campo próprio na ficha.",
+      "A situação e o encaminhamento dos termos das resoluções do Conarq foram atualizados conforme os verbetes e a árvore atuais."
+    ],
+    "sugestoes": []
+  },
+  {
+    "data": "2026-12-04",
     "versao": "0.5",
     "titulo": "Dicionário atualizado pela planilha de dezembro",
     "itens": [

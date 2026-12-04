@@ -26,7 +26,8 @@ As planilhas são a fonte oficial do dicionário. Tudo o que está em `index.htm
 | `fonte/app_tpl.html` | modelo do app: toda a aparência (CSS) e todo o comportamento (JavaScript) | **sim** |
 | `fonte/atualizacoes.json` | histórico de atualizações mostrado no app | **sim** |
 | `fonte/notas_de_escopo.json` | notas de escopo publicadas nos verbetes | **sim** |
-| `fonte/equivalencias.json` | verbetes que mudaram de nome e ainda aparecem com o nome antigo na árvore | **sim** |
+| `fonte/equivalencias.json` | outras formas do nome dos verbetes, usadas nas resoluções | **sim** |
+| `fonte/ajustes.json` | ajustes validados que ainda não estão na planilha: definições, árvore e encaminhamentos | **sim** |
 | `fonte/extract.py` | lê as duas planilhas e grava `fonte/dados.json` | sim |
 | `fonte/build_data.py` | transforma `dados.json` nos arquivos de dados do app | sim |
 | `fonte/build_site.py` | monta o site na raiz do repositório | sim |
@@ -91,9 +92,34 @@ e abra `http://localhost:8000/` no navegador.
 
 **Abas que podem faltar.** O `extract.py` só precisa da `Plan1` e da aba da árvore (achada pelo nome; se houver mais de uma versão, vale a mais recente). As demais abas da planilha de seleção não são lidas.
 
-**Verbete que muda de nome.** Quando a equipe troca o nome de um verbete na `Plan1` e a árvore ainda traz o nome antigo, registre a troca em `fonte/equivalencias.json` (nome atual → nome antigo). O verbete continua ligado ao nó da árvore, e a ficha de cada nome aponta para o outro. Atualizada a árvore, apague a linha. O `build_data.py` para se o arquivo citar um verbete que não existe na planilha.
+**Outras formas do nome.** Quando as resoluções do Conarq usam outra forma do nome de um verbete (por exemplo, "documento audiovisual" para o verbete *Documentação audiovisual*), registre-a em `fonte/equivalencias.json` (nome do verbete → lista das outras formas). A ficha de cada nome aponta para a outra, e o termo das resoluções passa a constar como verbete. O `build_data.py` para se o arquivo citar um verbete que não existe.
 
-**Situação no dicionário.** A planilha de diagnóstico foi feita com uma versão anterior do dicionário. Ao gerar os dados, o termo das resoluções que hoje é verbete deixa de aparecer como "Não consta": passa a "Verbete" (se tem posição na árvore) ou "Sem posição na árvore". O encaminhamento não é alterado; ele depende de nova análise da Câmara Técnica.
+### Ajustes validados (`fonte/ajustes.json`)
+
+Guarda o que a Câmara Técnica já validou e ainda não está nas planilhas. Tem três partes.
+
+**`verbetes`**: troca o texto de um campo (`proposta`, `classificacao`, `outras`, `ver_tambem` ou `termo`). Cada item diz o verbete, o campo, o texto que estava na planilha (`de`) e o texto validado (`para`). O ajuste só vale enquanto a planilha trouxer o texto de `de`:
+
+- se a planilha já traz o texto de `para`, o ajuste é ignorado;
+- se a planilha traz outro texto, **vale a planilha**, e o `build_data.py` avisa que o ajuste não foi aplicado.
+
+Assim, uma planilha nova nunca é sobrescrita por um ajuste antigo. Quando a planilha incorporar um ajuste, apague-o do arquivo.
+
+**`arvore`**: muda a árvore de domínio em relação à planilha.
+
+- `renomear`: troca o nome de um nó.
+- `incluir`: cria um nó, sob o nó indicado em `sob` (pelo nome) ou direto no ramo indicado em `ramo`.
+- `remissivas`: liga um verbete que só remete a outro ao nó desse outro, sem criar nó novo (em `no` vai o nome do nó, ou dos nós).
+
+Depois disso os códigos são refeitos: os irmãos ficam em ordem alfabética e a numeração é contínua (os quatro sub-ramos do ramo 6 mantêm a ordem da planilha). Os códigos que o diagnóstico das resoluções traz são convertidos para a numeração nova.
+
+**`diagnostico`**: encaminhamentos validados que fogem à regra geral (veja abaixo).
+
+**Todo verbete tem de estar na árvore.** Cada verbete precisa ser um nó da árvore ou uma remissiva ligada a um nó. Se a planilha trouxer um verbete sem posição, o `build_data.py` para, lista os que faltam e não grava nada. Para resolver, inclua o termo na aba da árvore ou registre-o em `arvore.incluir` ou `arvore.remissivas`.
+
+**Ver também.** As linhas "Ver também ..." escritas dentro da célula da proposta de definição saem do texto da definição e aparecem na ficha em campo próprio.
+
+**Situação no dicionário e encaminhamento.** A planilha de diagnóstico foi feita com uma versão anterior do dicionário e da árvore. Ao gerar os dados, o termo das resoluções que corresponde a um verbete (pelo nome ou por uma das outras formas) recebe a situação "Verbete", o código do nó (para a remissiva, o do nó a que ela remete) e o encaminhamento pela regra do próprio diagnóstico: "Harmonizar" se as resoluções trazem definições distintas, "Cotejar com a norma" nos demais casos e "Anel afim" para termo do anel afim. As exceções validadas ficam em `ajustes.json`, parte `diagnostico`. Os números do *Início* que dependem do encaminhamento são contados dos dados já ajustados.
 
 ### Planilha de diagnóstico das resoluções
 
@@ -136,13 +162,15 @@ Um único objeto, `window.CORE`, com listas em formato compacto (cada registro �
 | Chave | Conteúdo | Campos de cada registro |
 |---|---|---|
 | `ramos` | os 8 ramos | `{n, nome}` |
-| `arvore` | 161 nós | código, termo, ramo, classificação, (vazio) |
-| `verbetes` | 168 verbetes | as dez colunas da `Plan1`, na mesma ordem; a nota de escopo vem tratada e a análise vem vazia |
+| `arvore` | 172 nós | código, termo, ramo, classificação, (vazio) |
+| `verbetes` | 168 verbetes | as dez colunas da `Plan1`, na mesma ordem (a nota de escopo vem tratada e a análise vem vazia), mais as remissões "Ver também" |
 | `resolucoes` | 60 resoluções | número, data, ementa, situação, anexo, (vazio), tem terminologia, ocorrências, onde, (vazio) |
 | `termos` | 1.491 termos | termo, ramo, anel, ocorrências, nº de resoluções, resoluções, convergência, redações, DBTA, seleção, código na árvore, indicadores formais, encaminhamento, (vazio), prévia da definição |
 | `cruz` | cruzamento dicionário × Conarq | |
 | `kpis`, `graficos` | números e gráficos do *Início* | |
-| `equiv` | verbetes que mudaram de nome | nome atual (sem acentos nem maiúsculas) → nome antigo |
+| `equiv` | outras formas do nome dos verbetes | nome do verbete (sem acentos nem maiúsculas) → lista das outras formas |
+| `remete` | remissivas | nome do verbete → código do nó (ou dos nós) em que ele fica na árvore |
+| `renumeracao` | códigos da árvore que mudaram | código na planilha → código atual |
 
 `data/ocorrencias.json` traz uma lista por definição encontrada: termo, como aparece, definição, resolução, documento, local, tipo, anel, termo superordenado, os cinco indicadores formais (repete o termo, inicia por artigo ou verbo, mais de um período, contém exemplos, formulação negativa), extensão em palavras, (vazio), outras denominações, fonte citada, relações e (vazio) (índices `O_` no modelo). As posições marcadas como vazias eram anotações de trabalho.
 

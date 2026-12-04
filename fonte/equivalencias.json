@@ -1,8 +1,11 @@
 {
-  "_leia": "Verbetes que mudaram de nome na planilha enquanto a árvore de domínio (e as resoluções) ainda trazem o nome antigo. A chave é o nome atual do verbete, como está na planilha; o valor é o nome antigo. Serve para o verbete continuar ligado ao nó da árvore e para o app indicar, na ficha de um nome, o outro. Quando a árvore for atualizada com o nome novo, apague a linha.",
-  "Documentação audiovisual": "Documento audiovisual",
-  "Documentação iconográfica": "Documento iconográfico",
-  "Documentação sonora": "Documento Sonoro",
-  "Fundo Arquivístico": "Fundo",
-  "Identificação arquivística": "Identificação"
+  "_leia": "Outras formas do nome de um verbete, usadas nas resoluções do Conarq (ou na árvore de domínio, enquanto ela não for atualizada). A chave é o nome do verbete; o valor é a lista das outras formas. Serve para ligar o verbete ao termo das resoluções: a ficha de cada nome aponta para a outra, e a situação no dicionário do termo passa a considerar o verbete.",
+  "Documentação audiovisual": ["Documento audiovisual"],
+  "Documentação iconográfica": ["Documento iconográfico"],
+  "Documentação sonora": ["Documento sonoro", "Documentação fonográfica ou sonora"],
+  "Documentação em multimídia": ["Documentação em multimeios"],
+  "Fundo Arquivístico": ["Fundo"],
+  "Identificação arquivística": ["Identificação"],
+  "Repositório arquivístico digital confiável": ["Repositório digital arquivístico confiável (RDC-Arq)"],
+  "Princípio de respeito aos fundos": ["Princípio do respeito aos fundos"]
 }

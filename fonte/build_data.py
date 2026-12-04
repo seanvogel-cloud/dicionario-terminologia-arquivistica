@@ -1,4 +1,4 @@
-import json, re, unicodedata
+import json, re, unicodedata, collections
 
 import os
 # dados.json é gerado por extract.py a partir das planilhas
@@ -74,18 +74,99 @@ def nota_de_escopo(termo, celula):
     if pub: notas_usadas.append(termo)
     return clean('\n\n'.join(pub))
 
-# ---- árvore (a observação é anotação de trabalho: não é publicada)
-arvore = [[a['codigo'], clean(a['termo']), ramo_n(a['ramo']) or (a['codigo'][0] if '.' not in a['codigo'] else ''),
-           clean(a['classificacao']), ''] for a in d['arvore']]
+# ---- ajustes validados que ainda não estão na planilha (fonte/ajustes.json)
+AJ = json.load(open(D + 'ajustes.json', encoding='utf-8'))
+avisos, aplicados = [], []
+def nz(t):
+    t = unicodedata.normalize('NFD', str(t).lower())
+    return re.sub(r'\s+', ' ', ''.join(c for c in t if unicodedata.category(c) != 'Mn')).strip()
+def igual(a, b):
+    return re.sub(r'\s+', ' ', a or '').strip() == re.sub(r'\s+', ' ', b or '').strip()
 
 # ---- verbetes do dicionário (a coluna Análise, com os nomes de quem analisou, não é publicada)
-verbetes = [[clean(v['termo']), sem_assinatura(clean(v['termo']), clean(v['proposta'])),
-             sem_assinatura(clean(v['termo']), clean(v['definicoes'])), sem_marca(clean(v['fonte'])),
-             clean(v['classificacao']), clean(v['outras']), nota_de_escopo(clean(v['termo']), clean(v['escopo'])),
-             clean(v['gramatica']), clean(v['linguas']), ''] for v in d['verbetes']]
+# As linhas "Ver também ..." escritas dentro da proposta de definição saem dela e vão para um campo próprio.
+_vt = re.compile(r'(?im)^[ \t]*ver também[ \t]+(.+?)[ \t.]*$')
+def separa_ver_tambem(t):
+    refs = [m.group(1).strip() for m in _vt.finditer(t)]
+    return (clean(_vt.sub('', t)) if refs else t), '; '.join(refs)
+verbetes = []
+for v in d['verbetes']:
+    termo = clean(v['termo'])
+    proposta, ver = separa_ver_tambem(sem_assinatura(termo, clean(v['proposta'])))
+    verbetes.append([termo, proposta, sem_assinatura(termo, clean(v['definicoes'])), sem_marca(clean(v['fonte'])),
+                     clean(v['classificacao']), clean(v['outras']), nota_de_escopo(termo, clean(v['escopo'])),
+                     clean(v['gramatica']), clean(v['linguas']), '', ver])
 _faltam = sorted(set(NOTAS) - set(v[0] for v in verbetes))
 if _faltam:
     raise SystemExit('notas_de_escopo.json cita termos que não estão na planilha: ' + ', '.join(_faltam))
+
+_CAMPO = {'termo': 0, 'proposta': 1, 'classificacao': 4, 'outras': 5, 'ver_tambem': 10}
+_VI = {v[0]: v for v in verbetes}
+for a in sorted(AJ['verbetes'], key=lambda a: a['campo'] == 'termo'):      # a troca de nome fica por último
+    v, i = _VI.get(a['termo']), _CAMPO[a['campo']]
+    if v is None:
+        if not (a['campo'] == 'termo' and a['para'] in _VI):
+            avisos.append('ajuste ignorado: o verbete "%s" não está na planilha' % a['termo'])
+    elif igual(v[i], a['para']):
+        pass                                                               # a planilha já traz o texto validado
+    elif igual(v[i], a['de']):
+        v[i] = a['para']; aplicados.append('%s (%s)' % (a['termo'], a['campo']))
+    else:
+        avisos.append('ajuste não aplicado: a planilha mudou o campo "%s" de "%s"; vale a planilha' % (a['campo'], a['termo']))
+_VERB = {nz(v[0]): v for v in verbetes}
+
+# ---- árvore de domínio (a observação é anotação de trabalho: não é publicada)
+# Parte da árvore da planilha, aplica as trocas de nome e as inclusões validadas e refaz os códigos:
+# os irmãos ficam em ordem alfabética (os sub-ramos do ramo 6 mantêm a ordem da planilha).
+nos = [{'antigo': a['codigo'], 'termo': clean(a['termo']), 'classe': clean(a['classificacao'])} for a in d['arvore']]
+_por_cod = {n['antigo']: n for n in nos}
+for n in nos:
+    n['pai'] = _por_cod.get(n['antigo'].rsplit('.', 1)[0]) if '.' in n['antigo'] else None
+def _no(nome):
+    return next((n for n in nos if nz(n['termo']) == nz(nome)), None)
+for r in AJ['arvore']['renomear']:
+    n = _no(r['de'])
+    if n: n['termo'] = r['para']
+    elif not _no(r['para']): avisos.append('árvore: não achei o nó "%s" para renomear' % r['de'])
+for inc in AJ['arvore']['incluir']:
+    if _no(inc['termo']): continue
+    pai = _no(inc['sob']) if inc.get('sob') else _por_cod.get(str(inc.get('ramo')))
+    if not pai:
+        avisos.append('árvore: não achei o nó-pai de "%s"' % inc['termo']); continue
+    irmaos = collections.Counter(n['classe'] for n in nos if n['pai'] is pai and n['classe'])
+    classe = (_VERB.get(nz(inc['termo'])) or [''] * 5)[4].replace('Tipo/Espécie', 'Tipo / Espécie')
+    if not classe or '\n' in classe: classe = irmaos.most_common(1)[0][0] if irmaos else ''
+    nos.append({'antigo': '', 'termo': inc['termo'], 'classe': classe, 'pai': pai})
+def _ordem_antiga(n):
+    return [int(x) for x in n['antigo'].split('.')] if n['antigo'] else [9999]
+ordenados = []
+def _numerar(pai):
+    filhos = [n for n in nos if n['pai'] is pai]
+    filhos.sort(key=_ordem_antiga if (pai and pai['antigo'] == '6') or pai is None else (lambda n: nz(n['termo'])))
+    for i, f in enumerate(filhos, 1):
+        f['cod'] = f['antigo'] if pai is None else '%s.%d' % (pai['cod'], i)
+        ordenados.append(f); _numerar(f)
+_numerar(None)
+MAPA = {n['antigo']: n['cod'] for n in ordenados if n['antigo']}
+arvore = [[n['cod'], n['termo'], n['cod'].split('.')[0] if '.' in n['cod'] else n['cod'], n['classe'], ''] for n in ordenados]
+_NO = {nz(n['termo']): n['cod'] for n in ordenados}
+
+# Todo verbete tem de estar na árvore: como nó, ou como remissiva ligada ao nó do termo para o qual remete.
+REMETE = {}
+for r in AJ['arvore'].get('remissivas', []):
+    k = nz(r['termo'])
+    if k in _NO: continue                                   # a planilha já deu nó próprio ao termo
+    if k not in _VERB:
+        avisos.append('árvore: a remissiva "%s" não é verbete da planilha' % r['termo']); continue
+    cods = [_NO[nz(x)] for x in r['no'] if nz(x) in _NO]
+    if cods: REMETE[_VERB[k][0]] = cods
+    else: avisos.append('árvore: não achei o nó de destino da remissiva "%s"' % r['termo'])
+_REM = {nz(k): v for k, v in REMETE.items()}
+_sem = sorted(v[0] for v in verbetes if nz(v[0]) not in _NO and nz(v[0]) not in _REM)
+if _sem:
+    raise SystemExit('Todo verbete precisa de posição na árvore de domínio. Estão sem posição: ' + ', '.join(_sem) +
+                     '.\nInclua o termo na árvore da planilha ou registre-o em fonte/ajustes.json, em "arvore": '
+                     '"incluir" (nó novo) ou "remissivas" (termo que remete a um nó existente).')
 
 # ---- resoluções
 def dt(t):
@@ -101,26 +182,33 @@ termos = [[clean(t['termo']), ramo_n(t['ramo']) if t['ramo'] != 'Fora da árvore
            t['dbta'], t['selecao'], t['codigo_arvore'], t['ind_formal'],
            t['encaminhamento'], ''] for t in d['diagnostico']]
 
-# ---- verbetes que mudaram de nome (a árvore e as resoluções ainda trazem o nome antigo)
-def nz(t):
-    t = unicodedata.normalize('NFD', str(t).lower())
-    return re.sub(r'\s+', ' ', ''.join(c for c in t if unicodedata.category(c) != 'Mn')).strip()
+# ---- outras formas do nome dos verbetes, usadas nas resoluções (fonte/equivalencias.json)
 EQUIV = {k: v for k, v in json.load(open(D + 'equivalencias.json', encoding='utf-8')).items() if not k.startswith('_')}
-_verb = {nz(v[0]) for v in verbetes}
-_arv = {nz(a[1]) for a in arvore}
-_faltam = sorted(k for k in EQUIV if nz(k) not in _verb)
+_faltam = sorted(k for k in EQUIV if nz(k) not in _VERB)
 if _faltam:
-    raise SystemExit('equivalencias.json cita verbetes que não estão na planilha: ' + ', '.join(_faltam))
-_com_posicao = _arv | {nz(k) for k, v in EQUIV.items() if nz(v) in _arv}
+    raise SystemExit('equivalencias.json cita verbetes que não estão no dicionário: ' + ', '.join(_faltam))
+_ALIAS = {nz(a): nz(k) for k, formas in EQUIV.items() for a in formas}
 
-# ---- situação no dicionário: a planilha de diagnóstico foi feita com uma versão anterior do dicionário.
-# Termo das resoluções que hoje é verbete deixa de aparecer como "Não consta".
+# ---- situação no dicionário e encaminhamento: a planilha de diagnóstico foi feita com uma versão anterior
+# do dicionário e da árvore. Para o termo das resoluções que corresponde a um verbete (pelo nome ou por uma
+# das outras formas), vale a regra do próprio diagnóstico:
+#   situação "Verbete", com o código do nó (para a remissiva, o do nó a que ela remete);
+#   encaminhamento "Harmonizar" se as resoluções trazem definições distintas, "Cotejar com a norma" nos
+#   demais casos, "Anel afim" para termo do anel afim.
+# Nos demais termos, só o código da árvore é atualizado para a numeração nova.
 atualizados = []
 for t in termos:
-    k = nz(t[0])
-    if t[9] == 'Não consta' and k in _verb:
-        t[9] = 'Verbete' if k in _com_posicao else 'Sem posição na árvore'
-        atualizados.append(t[0])
+    k = nz(t[0]); kv = k if k in _VERB else _ALIAS.get(k)
+    antes = (t[9], t[10], t[12])
+    if kv:
+        t[9], t[10] = 'Verbete', _NO.get(kv) or _REM[kv][0]
+        t[12] = 'Anel afim' if t[2] == 'afim' else ('Harmonizar' if t[6] == 'Definições distintas' else 'Cotejar com a norma')
+    else:
+        t[10] = MAPA.get(t[10], t[10])
+    if t[0] in AJ['diagnostico'] and isinstance(AJ['diagnostico'][t[0]], dict):
+        t[12] = AJ['diagnostico'][t[0]].get('encaminhamento', t[12])
+    if (t[9], t[12]) != (antes[0], antes[2]):
+        atualizados.append('%s: %s / %s -> %s / %s' % (t[0], antes[0], antes[2], t[9], t[12]))
 
 # ---- prévia da definição de cada termo (para as listas)
 def curta(t, n=170):
@@ -139,8 +227,17 @@ for t in termos:
     t.append(melhor(grupos.get(t[0], [])))
 
 # ---- cruzamento dicionário x conarq
-cruz = [[c['codigo'], clean(c['termo']), c['situacao'], c['definido'], c['ocorrencias'],
-         c['resolucoes'], c['convergencia']] for c in d['cruzamento']]
+# (um registro por nó da árvore; os nós novos são preenchidos com os dados do termo correspondente)
+_cz = {c['codigo']: c for c in d['cruzamento']}
+_TERM = {nz(t[0]): t for t in termos}
+cruz = []
+for n in ordenados:
+    c = _cz.get(n['antigo'])
+    if c:
+        cruz.append([n['cod'], n['termo'], c['situacao'], c['definido'], c['ocorrencias'], c['resolucoes'], c['convergencia']])
+    else:
+        t = _TERM.get(nz(n['termo'])) or next((_TERM[a] for a, k in _ALIAS.items() if k == nz(n['termo']) and a in _TERM), None)
+        cruz.append([n['cod'], n['termo'], 'Verbete', 'Sim' if t else 'Não', t[3] if t else 0, t[5] if t else '', t[6] if t else ''])
 
 # As abas "Linhas retiradas", "Equilíbrio dos ramos" e os dois "Leia-me" são de trabalho: não são publicadas.
 
@@ -173,9 +270,15 @@ graficos = {
     'notaRes': S[76][1] if len(S[76]) > 1 and S[76][1] else [x for x in S[76] if x][0],
 }
 
+# os números que dependem do encaminhamento são contados dos dados, já com os ajustes
+_enc = collections.Counter(t[12] for t in termos)
+graficos['encaminhamento'] = [[rot, _enc[rot]] for rot, _ in graficos['encaminhamento']]
+kpis[5][1], kpis[6][1] = _enc['Harmonizar'], _enc['Candidato prioritário']
+
 core = {'ramos': RAMOS, 'arvore': arvore, 'verbetes': verbetes, 'resolucoes': resolucoes,
         'termos': termos, 'cruz': cruz, 'kpis': kpis, 'graficos': graficos,
-        'equiv': {nz(k): v for k, v in EQUIV.items()}}
+        'equiv': {nz(k): v for k, v in EQUIV.items()}, 'renumeracao': {a: n for a, n in MAPA.items() if a != n},
+        'remete': REMETE}
 
 # ---- ocorrências (arquivo separado, carregado sob demanda; conferência e observação não são publicadas)
 oc = [[clean(c['termo']), clean(c['como_consta']), clean(c['definicao']), c['res'],
@@ -218,5 +321,9 @@ print('ramos:', RAMOS)
 print('por_res count:', len(graficos['por_res']), graficos['por_res'][:3])
 print('kpis ok, graficos keys:', {k: len(v) for k,v in graficos.items()})
 print('assinaturas retiradas em %d verbetes: %s' % (len(set(alteracoes)), ', '.join(sorted(set(alteracoes)))))
-print('situação no dicionário atualizada em %d termos das resoluções: %s' % (len(atualizados), ', '.join(atualizados)))
+print('ajustes validados aplicados: %d' % len(aplicados))
+print('árvore: %d nós; %d mudaram de código; %d remissivas ligadas a um nó' % (len(arvore), sum(1 for a, n in MAPA.items() if a != n), len(REMETE)))
+print('situação ou encaminhamento atualizados em %d termos das resoluções:' % len(atualizados))
+for x in atualizados: print('   ', x)
+for x in avisos: print('AVISO:', x)
 print('notas de escopo publicadas: %d de %d células preenchidas' % (len(notas_usadas), sum(1 for v in d['verbetes'] if clean(v['escopo']))))
