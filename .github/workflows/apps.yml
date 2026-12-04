@@ -18,6 +18,11 @@ on:
 permissions:
   contents: write
 
+# uma compilação por vez, para duas atualizações seguidas não mexerem na mesma release ao mesmo tempo
+concurrency:
+  group: apps
+  cancel-in-progress: false
+
 jobs:
   android:
     name: Android (Kotlin)
@@ -35,11 +40,15 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          cp android/app/build/outputs/apk/debug/app-debug.apk terminologia-android-teste.apk
-          gh release view android-teste >/dev/null 2>&1 || gh release create android-teste \
-            --title "Android (versão de teste)" \
-            --notes "Arquivo de instalação do app para Android, gerado automaticamente a cada atualização. Baixe o arquivo .apk no celular e toque nele para instalar. É uma versão de teste: para instalar uma versão mais nova, desinstale antes a anterior."
-          gh release upload android-teste terminologia-android-teste.apk --clobber
+          VERSAO=$(sed -n 's/.*versionName = "\(.*\)".*/\1/p' android/app/build.gradle.kts)
+          ARQUIVO="terminologia-android-$VERSAO-teste.apk"
+          cp android/app/build/outputs/apk/debug/app-debug.apk "$ARQUIVO"
+          # a release é recriada a cada compilação, para a data, o código e a versão ficarem certos
+          gh release delete android-teste --cleanup-tag --yes || true
+          sleep 5
+          gh release create android-teste "$ARQUIVO" --target "$GITHUB_SHA" \
+            --title "Android (versão de teste) - versão $VERSAO" \
+            --notes "Arquivo de instalação do app para Android, versão $VERSAO, gerado automaticamente a cada atualização. Baixe o arquivo .apk no celular e toque nele para instalar. É uma versão de teste: para instalar uma versão mais nova, desinstale antes a anterior."
 
   iphone:
     name: iPhone (Swift)

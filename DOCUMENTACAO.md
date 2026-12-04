@@ -32,6 +32,8 @@ As planilhas são a fonte oficial do dicionário. Tudo o que está em `index.htm
 | `fonte/build_data.py` | transforma `dados.json` nos arquivos de dados do app | sim |
 | `fonte/build_site.py` | monta o site na raiz do repositório | sim |
 | `fonte/exportar_sugestoes.py` | exporta as sugestões incorporadas para CSV | sim |
+| `fonte/exportar_arvore.py` | exporta a árvore de domínio do app para planilha | sim |
+| `arvore/` | a árvore de domínio em planilha, uma por versão | não (gerado) |
 | `fonte/make_icons.py` | desenha os ícones | sim |
 | `fonte/core.js` | dados principais, em formato compacto | não (gerado) |
 | `.github/ISSUE_TEMPLATE/` | formulários de sugestão para quem chega direto pelo GitHub | sim |
@@ -149,7 +151,7 @@ As colunas esvaziadas continuam existindo, vazias, para que as posições das de
 **Nota de escopo.** Na planilha, essa coluna mistura notas de escopo e comentários de trabalho. No app entra:
 
 1. o texto registrado em `fonte/notas_de_escopo.json` para o termo (a chave é o termo, escrito como na planilha); ou
-2. na falta dele, todo parágrafo da célula que começa por `Nota de escopo:`.
+2. na falta dele, todo parágrafo da célula que começa por `Nota de escopo:` ou por `Nota:`.
 
 Os textos de `notas_de_escopo.json` foram redigidos a partir dos comentários da planilha, guardando o que é contexto da definição (uso do termo, abrangência, base legal, relação com outros termos) e deixando de fora nomes, propostas anteriores e decisões de trabalho. Para mudar uma nota, edite esse arquivo, ou escreva o parágrafo `Nota de escopo: ...` na planilha e apague a entrada do arquivo. Células que só têm comentário ficam sem nota no app.
 
@@ -266,6 +268,14 @@ iPhone: abra `ios/Terminologia.xcodeproj` no Xcode (em um Mac) e escolha *Produc
 - A versão dos apps acompanha a do `fonte/atualizacoes.json`. A cada versão nova, mude `versionName` e aumente `versionCode` (Android, em `app/build.gradle.kts`) e mude *Version* e aumente *Build* (iPhone, no Xcode; no arquivo do projeto são `MARKETING_VERSION` e `CURRENT_PROJECT_VERSION`).
 
 Os ícones dos dois apps são gerados pelo mesmo `python3 fonte/make_icons.py icons`.
+
+## Exportar a árvore
+
+```
+python3 fonte/exportar_arvore.py 0.3
+```
+
+Grava `arvore/Arvore_de_dominio_versao_0.3.xlsx` com a árvore que está no app: código, termo, ramo, classificação, o que mudou em relação à árvore da planilha e as remissivas de cada nó, mais as abas *Remissivas* e *Mudanças*. O número é a versão da árvore (não a do app). Os códigos saem como texto, para o Excel não os converter em datas. Rode depois do `build_data.py`, sempre que a árvore mudar.
 
 ## Histórico de atualizações
 

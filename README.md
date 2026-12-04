@@ -2,7 +2,7 @@
 
 Aplicativo desenvolvido pela **Câmara Técnica de Terminologia Arquivística**, para celular (Android e iPhone) e computador. Reúne:
 
-- a **árvore de domínio** da Arquivologia (versão 0.3, 8 ramos, 172 nós);
+- a **árvore de domínio** da Arquivologia (versão 0.3, 8 ramos, 172 nós), também em [planilha](arvore/Arvore_de_dominio_versao_0.3.xlsx);
 - o **dicionário em construção** (168 verbetes);
 - o **diagnóstico da terminologia nas resoluções do Conarq** (60 resoluções, 2.085 ocorrências, 1.491 termos);
 - uma **ficha de sugestão**, para propor termos, alterações e correções, e o **histórico de atualizações** do dicionário.
@@ -74,6 +74,7 @@ os códigos foram reconstruídos e conferidos com a versão 0.1 e com a aba *Dic
 | `ios/` | app para iPhone, em Swift |
 | `.github/workflows/apps.yml` | compila os dois apps a cada atualização |
 | `fonte/exportar_sugestoes.py` | exporta as sugestões incorporadas para colar na planilha |
+| `arvore/` | a árvore de domínio em planilha (versão 0.3), gerada por `fonte/exportar_arvore.py` |
 | `.github/ISSUE_TEMPLATE/` | modelos de sugestão para quem chega direto pelo GitHub |
 
 Para regenerar o site:
