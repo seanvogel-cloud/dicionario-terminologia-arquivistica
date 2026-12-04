@@ -1,0 +1,57 @@
+name: Alteração de verbete
+description: Propor nova redação para a definição, a nota de escopo, a fonte ou outro campo de um verbete.
+title: "[Alteração] "
+body:
+  - type: markdown
+    attributes:
+      value: Escreva o verbete no título, depois de **[Alteração]**.
+  - type: input
+    id: termo
+    attributes:
+      label: Verbete
+    validations:
+      required: true
+  - type: dropdown
+    id: campo
+    attributes:
+      label: O que deve mudar
+      options:
+        - Definição
+        - Nota de escopo
+        - Outras denominações
+        - Fonte
+        - Indicativo de gramática
+        - Termo em outras línguas
+        - Classificação
+        - Outro campo
+    validations:
+      required: true
+  - type: textarea
+    id: atual
+    attributes:
+      label: Como está hoje
+  - type: textarea
+    id: novo
+    attributes:
+      label: Como deve ficar
+      description: Escreva a redação completa proposta, e não só o trecho alterado.
+    validations:
+      required: true
+  - type: textarea
+    id: fonte
+    attributes:
+      label: Fonte
+      description: Referência e página que sustentam a mudança.
+    validations:
+      required: true
+  - type: textarea
+    id: justificativa
+    attributes:
+      label: Justificativa
+      description: O que há de errado ou incompleto na redação atual.
+    validations:
+      required: true
+  - type: input
+    id: proponente
+    attributes:
+      label: Proponente e instituição

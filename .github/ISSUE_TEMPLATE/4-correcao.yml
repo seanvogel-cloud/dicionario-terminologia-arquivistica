@@ -1,0 +1,31 @@
+name: Correção
+description: Apontar erro de digitação, de fonte, de dado ou de funcionamento do aplicativo.
+title: "[Correção] "
+body:
+  - type: input
+    id: onde
+    attributes:
+      label: Termo ou lugar do aplicativo
+      placeholder: acervo; ou "Resolução nº 23"; ou "tela Início"
+    validations:
+      required: true
+  - type: textarea
+    id: erro
+    attributes:
+      label: O que está errado
+    validations:
+      required: true
+  - type: textarea
+    id: novo
+    attributes:
+      label: Como deve ficar
+    validations:
+      required: true
+  - type: textarea
+    id: fonte
+    attributes:
+      label: Fonte
+  - type: input
+    id: proponente
+    attributes:
+      label: Proponente e instituição

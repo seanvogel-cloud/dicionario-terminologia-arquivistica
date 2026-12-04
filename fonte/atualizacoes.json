@@ -1,0 +1,25 @@
+[
+  {
+    "data": "2026-12-04",
+    "titulo": "Sugestões, novo visual e apps para Android e iPhone",
+    "itens": [
+      "O app passa a receber sugestões: novo termo, alteração de verbete, posição na árvore e correção.",
+      "A ficha de sugestão confere a redação da definição pelos critérios da ISO 704 e da ABNT NBR 13789.",
+      "Nova tela com as sugestões recebidas, a situação de cada uma e este histórico de atualizações.",
+      "Novo visual, com as cores do Arquivo Nacional e do Conarq.",
+      "Tela Sobre resumida, e notas de escopo dos verbetes revistas para trazer só o contexto da definição.",
+      "Versões do app para Android (em Kotlin) e para iPhone (em Swift), com o mesmo conteúdo do site."
+    ],
+    "sugestoes": []
+  },
+  {
+    "data": "2026-11-18",
+    "titulo": "Publicação inicial",
+    "itens": [
+      "Árvore de domínio, versão 0.2, com 8 ramos.",
+      "162 verbetes com proposta de definição.",
+      "Diagnóstico de 1.491 termos definidos em 60 resoluções do Conarq."
+    ],
+    "sugestoes": []
+  }
+]

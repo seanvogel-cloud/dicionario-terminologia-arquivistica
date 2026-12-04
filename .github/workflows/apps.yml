@@ -1,0 +1,53 @@
+# Compila os apps de Android (Kotlin) e iPhone (Swift) sempre que o conteúdo ou o código deles muda.
+# O arquivo de instalação do Android (.apk) fica em "Releases", na versão "Android (versão de teste)".
+# Também pode ser iniciado à mão: aba Actions › Apps › Run workflow.
+name: Apps
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "android/**"
+      - "ios/**"
+      - "index.html"
+      - "data/**"
+      - "icons/**"
+      - ".github/workflows/apps.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  android:
+    name: Android (Kotlin)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - name: Compilar o app
+        working-directory: android
+        run: ./gradlew --no-daemon assembleDebug
+      - name: Publicar o arquivo de instalação
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp android/app/build/outputs/apk/debug/app-debug.apk terminologia-android-teste.apk
+          gh release view android-teste >/dev/null 2>&1 || gh release create android-teste \
+            --title "Android (versão de teste)" \
+            --notes "Arquivo de instalação do app para Android, gerado automaticamente a cada atualização. Baixe o arquivo .apk no celular e toque nele para instalar. É uma versão de teste: para instalar uma versão mais nova, desinstale antes a anterior."
+          gh release upload android-teste terminologia-android-teste.apk --clobber
+
+  iphone:
+    name: iPhone (Swift)
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compilar o app
+        run: |
+          xcodebuild -project ios/Terminologia.xcodeproj -scheme Terminologia \
+            -sdk iphonesimulator -configuration Debug \
+            CODE_SIGNING_ALLOWED=NO build

@@ -1,0 +1,79 @@
+name: Novo termo
+description: Propor um termo que ainda não é verbete do dicionário.
+title: "[Novo termo] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Escreva o termo no título, depois de **[Novo termo]**.
+        A definição deve seguir os critérios da ISO 704 / ABNT NBR 13789: uma só frase, que começa pelo termo superordenado, não repete o termo definido, não traz exemplos e está em forma afirmativa. Veja o arquivo CONTRIBUINDO.md.
+  - type: input
+    id: termo
+    attributes:
+      label: Termo
+      description: No singular e em minúsculas, como se escreve no meio de uma frase.
+    validations:
+      required: true
+  - type: textarea
+    id: definicao
+    attributes:
+      label: Definição proposta
+      description: Uma só frase, começando pelo termo superordenado (o conceito mais amplo e mais próximo).
+    validations:
+      required: true
+  - type: input
+    id: superordenado
+    attributes:
+      label: Termo superordenado
+      description: O conceito mais amplo de que este é um tipo ou uma parte.
+  - type: dropdown
+    id: ramo
+    attributes:
+      label: Ramo da árvore
+      description: Cada termo ocupa um único ramo da árvore de domínio.
+      options:
+        - Não sei / a definir
+        - 1 Agentes
+        - 2 Objetos e Entidades
+        - 3 Processos
+        - 4 Funções e Operações Arquivísticas
+        - 5 Instrumentos e Métodos
+        - 6 Princípios e Propriedades Arquivísticas
+        - 7 Pessoas
+        - 8 Instituição
+  - type: input
+    id: gramatica
+    attributes:
+      label: Indicativo de gramática
+      placeholder: substantivo masculino
+  - type: input
+    id: outras
+    attributes:
+      label: Outras denominações
+      description: Sinônimos, variantes e siglas, separados por ponto e vírgula. Indique também a forma desaconselhada, se houver.
+  - type: textarea
+    id: escopo
+    attributes:
+      label: Nota de escopo
+      description: Esclarecimentos, exemplos e limites de uso que não cabem na definição.
+  - type: input
+    id: linguas
+    attributes:
+      label: Termo em outras línguas
+      placeholder: records (ing); documentos de archivo (esp)
+  - type: textarea
+    id: fonte
+    attributes:
+      label: Fonte
+      description: Referência completa e página de onde vem a definição ou em que o termo é usado.
+    validations:
+      required: true
+  - type: textarea
+    id: justificativa
+    attributes:
+      label: Justificativa
+      description: Por que este termo deve entrar no dicionário.
+  - type: input
+    id: proponente
+    attributes:
+      label: Proponente e instituição

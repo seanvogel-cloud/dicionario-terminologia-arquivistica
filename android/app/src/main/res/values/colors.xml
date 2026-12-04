@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- as mesmas cores do app: azul-marinho do Arquivo Nacional e do Conarq, ouro do Conarq -->
+    <color name="marca">#0A1B4D</color>
+    <color name="fundo">#EEF2FA</color>
+    <color name="superficie">#FFFFFF</color>
+    <color name="icone_fundo">#F6B93B</color>
+</resources>

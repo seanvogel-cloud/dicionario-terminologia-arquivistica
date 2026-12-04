@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/raiz"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/fundo"
+    android:orientation="vertical">
+
+    <!-- faixa atrás da barra de status -->
+    <View
+        android:id="@+id/faixa_topo"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:background="@color/marca" />
+
+    <WebView
+        android:id="@+id/web"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
+
+    <!-- faixa atrás da barra de navegação (e do teclado) -->
+    <View
+        android:id="@+id/faixa_base"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:background="@color/superficie" />
+
+</LinearLayout>

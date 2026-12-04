@@ -1,0 +1,51 @@
+name: Árvore e relações entre termos
+description: Propor mudança de posição na árvore de domínio, remissiva, sinonímia ou termos relacionados.
+title: "[Árvore] "
+body:
+  - type: markdown
+    attributes:
+      value: Escreva o termo no título, depois de **[Árvore]**. Lembre que cada termo figura em uma única posição da árvore.
+  - type: input
+    id: termo
+    attributes:
+      label: Termo
+    validations:
+      required: true
+  - type: dropdown
+    id: tipo
+    attributes:
+      label: Tipo de mudança
+      options:
+        - Mudar de posição na árvore
+        - Incluir na árvore
+        - Remissiva (ver)
+        - Termos relacionados (ver também)
+        - Sinonímia
+    validations:
+      required: true
+  - type: input
+    id: atual
+    attributes:
+      label: Posição atual
+      description: Código e ramo em que o termo está hoje, se estiver na árvore.
+  - type: input
+    id: proposta
+    attributes:
+      label: Posição ou relação proposta
+      description: Ramo e termo superordenado propostos, ou o termo com que este deve ser relacionado.
+    validations:
+      required: true
+  - type: textarea
+    id: justificativa
+    attributes:
+      label: Justificativa
+    validations:
+      required: true
+  - type: textarea
+    id: fonte
+    attributes:
+      label: Fonte
+  - type: input
+    id: proponente
+    attributes:
+      label: Proponente e instituição
