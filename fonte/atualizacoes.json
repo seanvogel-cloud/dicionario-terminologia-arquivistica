@@ -1,6 +1,16 @@
 [
   {
     "data": "2026-12-05",
+    "versao": "0.6.2",
+    "titulo": "Árvore e dicionário com o mesmo número de termos",
+    "itens": [
+      "A árvore passa a mostrar o total de termos com posição nela, contando as remissivas: 170, o mesmo número de verbetes do dicionário.",
+      "Os quatro agrupamentos do ramo 6 organizam os termos e não entram na contagem."
+    ],
+    "sugestoes": []
+  },
+  {
+    "data": "2026-12-05",
     "versao": "0.6.1",
     "titulo": "Árvore 0.4: decisões da Câmara Técnica",
     "itens": [

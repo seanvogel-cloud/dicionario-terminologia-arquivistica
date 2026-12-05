@@ -187,6 +187,9 @@ for r in AJ['arvore'].get('remissivas', []):
     if cods: REMETE[_VERB[k][0]] = cods
     else: avisos.append('árvore: não achei o nó de destino da remissiva "%s"' % r['termo'])
 _REM = {nz(k): v for k, v in REMETE.items()}
+_rep = sorted(t for t, n in collections.Counter(nz(v[0]) for v in verbetes).items() if n > 1)
+if _rep:
+    raise SystemExit('Há verbetes repetidos, e a árvore e o dicionário deixariam de ter o mesmo número de termos: ' + ', '.join(_rep))
 _sem = sorted(v[0] for v in verbetes if nz(v[0]) not in _NO and nz(v[0]) not in _REM)
 if _sem:
     raise SystemExit('Todo verbete precisa de posição na árvore de domínio. Estão sem posição: ' + ', '.join(_sem) +

@@ -443,7 +443,8 @@ C.arvore.forEach(function(r){
   ARVI[r[A_COD]]=r; if(!ARVN[nz(r[A_TERMO])]) ARVN[nz(r[A_TERMO])]=r;
   var p=r[A_COD].indexOf('.')<0?'_':r[A_COD].slice(0,r[A_COD].lastIndexOf('.'));
   (ARVKIDS[p]=ARVKIDS[p]||[]).push(r);
-  if(p!=='_'){ var rn=r[A_COD].split('.')[0]; RAMOCOUNT[rn]=(RAMOCOUNT[rn]||0)+1; }
+  /* conta os termos do dicionário: os agrupamentos, que só organizam os termos, não entram */
+  if(p!=='_'&&VERI[nz(r[A_TERMO])]){ var rn=r[A_COD].split('.')[0]; RAMOCOUNT[rn]=(RAMOCOUNT[rn]||0)+1; }
 });
 /* outras formas do nome de um verbete, usadas nas resoluções (fonte/equivalencias.json) */
 var EQ=C.equiv||{}, EQR={};
@@ -451,7 +452,10 @@ Object.keys(EQ).forEach(function(k){ [].concat(EQ[k]).forEach(function(f){ var o
 /* remissivas: verbetes que ficam na árvore junto do termo para o qual remetem (fonte/ajustes.json) */
 var REMK={}, REMNO={};
 Object.keys(C.remete||{}).forEach(function(nome){ REMK[nz(nome)]=C.remete[nome];
-  C.remete[nome].forEach(function(c){ (REMNO[c]=REMNO[c]||[]).push(nome); }); });
+  C.remete[nome].forEach(function(c){ (REMNO[c]=REMNO[c]||[]).push(nome); });
+  var rn=String(C.remete[nome][0]).split('.')[0]; RAMOCOUNT[rn]=(RAMOCOUNT[rn]||0)+1; });
+/* total de termos com posição na árvore (nós e remissivas): é o mesmo número de verbetes do dicionário */
+var ARVTOTAL=0; C.ramos.forEach(function(r){ ARVTOTAL+=RAMOCOUNT[r.n]||0; });
 function remHtml(cod){
   return REMNO[cod]?'<div class="nrem'+(String(cod).indexOf('.')<0?' raiz':'')+'">'+REMNO[cod].map(function(x){
     return '<button class="btn-link" data-termo="'+esc(x)+'">'+esc(x)+'</button>';}).join('')+'</div>':'';
@@ -599,7 +603,7 @@ function heroInicio(){
 function vInicio(){
   var k=C.kpis, g=C.graficos, maxR=0; C.ramos.forEach(function(r){ if((RAMOCOUNT[r.n]||0)>maxR) maxR=RAMOCOUNT[r.n]; });
   var h='<section class="sec"><div class="explore">'+
-    [['arvore','arvore',C.arvore.length-8,'Árvore de domínio','Os termos organizados em 8 ramos'],
+    [['arvore','arvore',ARVTOTAL,'Árvore de domínio','Os termos organizados em 8 ramos'],
      ['dicionario','dicionario',C.verbetes.length,'Dicionário','Verbetes com proposta de definição'],
      ['termos','termos',C.termos.length,'Termos','Definidos nas resoluções do Conarq'],
      ['resolucoes','resolucoes',C.resolucoes.length,'Resoluções','Examinadas no diagnóstico']].map(function(x,i){
@@ -643,7 +647,7 @@ function nodes(parent,lvl){
 }
 function vArvore(){
   var allOpen=C.ramos.every(function(r){return st.open['R'+r.n];});
-  return '<div class="sec-h" style="margin-bottom:4px"><p class="note" style="max-width:52ch">Versão 0.4. Cada termo ocupa uma só posição. As remissivas aparecem junto do termo para o qual remetem. '+
+  return '<div class="sec-h" style="margin-bottom:4px"><p class="note" style="max-width:52ch">Versão 0.4, com '+nfmt(ARVTOTAL)+' termos em 8 ramos. Cada termo ocupa uma só posição. As remissivas aparecem junto do termo para o qual remetem. '+
     'Toque no nome para abrir a ficha.</p><button class="btn-link" data-tree="'+(allOpen?'close':'open')+'">'+(allOpen?'Fechar todos':'Abrir todos')+'</button></div>'+
     C.ramos.map(function(r){ var op=!!st.open['R'+r.n], c=RAMOCOUNT[r.n]||0;
       return '<div class="folder'+(op?' open':'')+'" style="'+rc(r.n)+'" id="ramo-'+r.n+'"><button class="fhead" data-tog="R'+r.n+'" aria-expanded="'+op+'">'+
@@ -874,7 +878,7 @@ function vSobre(){
     'Reúne o dicionário em construção, a árvore de domínio que organiza os termos e as definições encontradas nas resoluções do Conarq.</p></div>'+
     (ATUAL.length?'<p class="note">'+(ATUAL[0].versao?'Versão '+esc(ATUAL[0].versao)+' do aplicativo. ':'')+'Dados atualizados em '+dataBR(ATUAL[0].data)+'.</p>':'')+'</div></section>';
   h+='<section class="sec"><div class="sec-h"><h3>O que você encontra</h3></div><div class="facts">'+
-    [['arvore','Árvore de domínio','Os termos organizados em 8 ramos',C.arvore.length-8],
+    [['arvore','Árvore de domínio','Os termos organizados em 8 ramos',ARVTOTAL],
      ['dicionario','Dicionário','Verbetes com proposta de definição',C.verbetes.length],
      ['termos','Termos','Definidos nas resoluções do Conarq',C.termos.length],
      ['resolucoes','Resoluções','Examinadas, da nº 1 à nº 60',C.resolucoes.length]].map(function(x){

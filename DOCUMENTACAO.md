@@ -168,7 +168,7 @@ Um único objeto, `window.CORE`, com listas em formato compacto (cada registro �
 | Chave | Conteúdo | Campos de cada registro |
 |---|---|---|
 | `ramos` | os 8 ramos | `{n, nome}` |
-| `arvore` | 172 nós | código, termo, ramo, classificação, (vazio) |
+| `arvore` | 172 nós (8 ramos, 4 agrupamentos e 160 termos; com as 10 remissivas, 170 termos) | código, termo, ramo, classificação, (vazio) |
 | `verbetes` | 168 verbetes | as dez colunas da `Plan1`, na mesma ordem (a nota de escopo vem tratada e a análise vem vazia), mais as remissões "Ver também" |
 | `resolucoes` | 60 resoluções | número, data, ementa, situação, anexo, (vazio), tem terminologia, ocorrências, onde, (vazio) |
 | `termos` | 1.491 termos | termo, ramo, anel, ocorrências, nº de resoluções, resoluções, convergência, redações, DIBRATE, seleção, código na árvore, indicadores formais, encaminhamento, (vazio), prévia da definição |

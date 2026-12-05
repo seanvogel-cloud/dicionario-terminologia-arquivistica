@@ -1,8 +1,8 @@
-# Dicionário de Terminologia Arquivística (ver 0.6.1)
+# Dicionário de Terminologia Arquivística (ver 0.6.2)
 
 Aplicativo desenvolvido pela **Câmara Técnica de Terminologia Arquivística**, para celular (Android e iPhone) e computador. Reúne:
 
-- a **árvore de domínio** da Arquivologia (versão 0.4, 8 ramos, 172 nós), também em [planilha](arvore/Arvore_de_dominio_versao_0.4.xlsx);
+- a **árvore de domínio** da Arquivologia (versão 0.4, 170 termos em 8 ramos), também em [planilha](arvore/Arvore_de_dominio_versao_0.4.xlsx);
 - o **dicionário em construção** (170 verbetes);
 - o **diagnóstico da terminologia nas resoluções do Conarq** (60 resoluções, 2.085 ocorrências, 1.491 termos);
 - uma **ficha de sugestão**, para propor termos, alterações e correções, e o **histórico de atualizações** do dicionário.
