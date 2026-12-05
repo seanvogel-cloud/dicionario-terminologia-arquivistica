@@ -1,6 +1,15 @@
 [
   {
     "data": "2026-12-05",
+    "versao": "0.6.3",
+    "titulo": "Classificação de quatro termos acertada",
+    "itens": [
+      "Descrição arquivística e acondicionamento ficam classificados como operação; código de classificação, como instrumento; entrada, como conceito."
+    ],
+    "sugestoes": []
+  },
+  {
+    "data": "2026-12-05",
     "versao": "0.6.2",
     "titulo": "Árvore e dicionário com o mesmo número de termos",
     "itens": [

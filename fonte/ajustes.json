@@ -294,6 +294,18 @@
       "campo": "outras",
       "de": "preservação, restauração",
       "para": ""
+    },
+    {
+      "termo": "Descrição arquivística",
+      "campo": "classificacao",
+      "de": "1. Operação\n2. Instrumento  Sugiro o entendimento que o instrumento não é chamado de descrição arquivística, mas de inventário, guias, catálogos ou outros.",
+      "para": "Operação"
+    },
+    {
+      "termo": "Código de classificação",
+      "campo": "classificacao",
+      "de": "Instrumento  ??",
+      "para": "Instrumento"
     }
   ],
   "arvore": {
@@ -482,6 +494,26 @@
         "termo": "Documentação tridimensional",
         "sob": "Documento arquivístico",
         "classe": "Tipo / Espécie"
+      },
+      {
+        "termo": "Acondicionamento",
+        "ramo": 4,
+        "classe": "Operação"
+      },
+      {
+        "termo": "Descrição arquivística",
+        "ramo": 4,
+        "classe": "Operação"
+      },
+      {
+        "termo": "Código de classificação",
+        "ramo": 5,
+        "classe": "Instrumento"
+      },
+      {
+        "termo": "Entrada",
+        "sob": "Instrumento de pesquisa",
+        "classe": "Conceito"
       }
     ],
     "retirar": [
