@@ -298,4 +298,4 @@ Grava `sugestoes.csv` com as sugestões incorporadas (separado por ponto e vírg
 
 ## Publicação
 
-O GitHub Pages está configurado em *Settings › Pages*, com origem no ramo `main`, pasta raiz. Endereço: https://seanvogel-cloud.github.io/dicionario-terminologia-arquivistica/
+O GitHub Pages está configurado em *Settings › Pages*, com origem no ramo `main`, pasta raiz. Endereço: https://seanvogel01.github.io/dicionario-terminologia-arquivistica/

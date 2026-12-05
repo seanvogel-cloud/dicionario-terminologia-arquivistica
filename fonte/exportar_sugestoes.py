@@ -8,7 +8,7 @@ Uso:
 """
 import argparse, csv, json, re, urllib.request
 
-REPO = 'seanvogel-cloud/dicionario-terminologia-arquivistica'
+REPO = 'seanvogel01/dicionario-terminologia-arquivistica'
 SITUACAO = {'completed': 'Incorporada', 'not_planned': 'Não acolhida', 'duplicate': 'Duplicada'}
 TIPO = {'novo': 'Novo termo', 'alterar': 'Alteração', 'arvore': 'Árvore', 'correcao': 'Correção'}
 CAMPO = {'definicao': 'Definição', 'escopo': 'Nota de escopo', 'outras': 'Outras denominações', 'fonte': 'Fonte',

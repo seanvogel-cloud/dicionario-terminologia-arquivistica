@@ -4,7 +4,7 @@ O Dicionário de Terminologia Arquivística é mantido pela **Câmara Técnica d
 
 ## Como sugerir
 
-**Pelo aplicativo (recomendado).** Abra https://seanvogel-cloud.github.io/dicionario-terminologia-arquivistica/#sugerir, preencha a ficha de sugestão e toque em *Abrir no GitHub para enviar*. A ficha confere a redação da definição enquanto você escreve e envia tudo já preenchido.
+**Pelo aplicativo (recomendado).** Abra https://seanvogel01.github.io/dicionario-terminologia-arquivistica/#sugerir, preencha a ficha de sugestão e toque em *Abrir no GitHub para enviar*. A ficha confere a redação da definição enquanto você escreve e envia tudo já preenchido.
 
 **Direto pelo GitHub.** Em *Issues › New issue*, escolha um dos quatro modelos: novo termo, alteração de verbete, árvore e relações, ou correção.
 

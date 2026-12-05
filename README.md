@@ -9,7 +9,7 @@ Aplicativo desenvolvido pela **Câmara Técnica de Terminologia Arquivística**,
 
 ## Como usar
 
-Abra **https://seanvogel-cloud.github.io/dicionario-terminologia-arquivistica/** no celular.
+Abra **https://seanvogel01.github.io/dicionario-terminologia-arquivistica/** no celular.
 
 - **iPhone:** no Safari, toque em Compartilhar › *Adicionar à Tela de Início*.
 - **Android:** no Chrome, toque no menu ⋮ › *Instalar app* (ou *Adicionar à tela inicial*).
@@ -20,7 +20,7 @@ Depois de instalado, o app abre em tela cheia e funciona sem internet.
 
 Além do site, o repositório traz o app em versão própria para cada sistema, com o mesmo conteúdo:
 
-- **Android**, escrito em Kotlin (pasta `android/`). O arquivo de instalação (`.apk`) da versão de teste fica em [Releases](https://github.com/seanvogel-cloud/dicionario-terminologia-arquivistica/releases): baixe no celular e toque nele para instalar.
+- **Android**, escrito em Kotlin (pasta `android/`). O arquivo de instalação (`.apk`) da versão de teste fica em [Releases](https://github.com/seanvogel01/dicionario-terminologia-arquivistica/releases): baixe no celular e toque nele para instalar.
 - **iPhone**, escrito em Swift (pasta `ios/`). Para instalar em um iPhone ou publicar na App Store é preciso uma conta de desenvolvedor da Apple; o projeto está pronto para isso.
 
 Os detalhes estão em [DOCUMENTACAO.md](DOCUMENTACAO.md#apps-para-android-e-iphone).
@@ -89,4 +89,4 @@ Os detalhes estão em [DOCUMENTACAO.md](DOCUMENTACAO.md).
 
 ## Autoria
 
-Aplicativo desenvolvido pela **Câmara Técnica de Terminologia Arquivística**. Repositório mantido por [seanvogel-cloud](https://github.com/seanvogel-cloud).
+Aplicativo desenvolvido pela **Câmara Técnica de Terminologia Arquivística**. Repositório mantido por [seanvogel01](https://github.com/seanvogel01).

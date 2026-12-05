@@ -3,7 +3,7 @@ import json, os, shutil, hashlib
 F = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(F)
 SITE = ROOT  # no repositório o site fica na raiz
-REPO = 'seanvogel-cloud/dicionario-terminologia-arquivistica'  # onde chegam as sugestões (Issues)
+REPO = 'seanvogel01/dicionario-terminologia-arquivistica'  # onde chegam as sugestões (Issues)
 
 tpl = open(os.path.join(F, 'app_tpl.html'), encoding='utf-8').read()
 core = open(os.path.join(F, 'core.js'), encoding='utf-8').read().replace('</', '<\\/')
