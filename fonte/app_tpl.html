@@ -431,7 +431,7 @@ function cap(s){s=String(s||'');return s.charAt(0).toUpperCase()+s.slice(1);}
 var A_COD=0,A_TERMO=1,A_RAMO=2,A_CLASS=3,A_OBS=4;
 var V_TERMO=0,V_PROP=1,V_DEFS=2,V_FONTE=3,V_CLASS=4,V_OUTRAS=5,V_ESCOPO=6,V_GRAM=7,V_LING=8,V_ANAL=9,V_VER=10;
 var R_N=0,R_DATA=1,R_EMENTA=2,R_STATUS=3,R_ANEXO=4,R_TORIG=5,R_TVER=6,R_OC=7,R_ONDE=8,R_OBS=9;
-var T_TERMO=0,T_RAMO=1,T_ANEL=2,T_OC=3,T_NRES=4,T_RES=5,T_CONV=6,T_RED=7,T_DBTA=8,T_SEL=9,T_COD=10,T_IND=11,T_ENC=12,T_OBS=13,T_PREV=14;
+var T_TERMO=0,T_RAMO=1,T_ANEL=2,T_OC=3,T_NRES=4,T_RES=5,T_CONV=6,T_RED=7,T_DIBRATE=8,T_SEL=9,T_COD=10,T_IND=11,T_ENC=12,T_OBS=13,T_PREV=14;
 var O_TERMO=0,O_COMO=1,O_DEF=2,O_RES=3,O_DOC=4,O_LOCAL=5,O_TIPO=6,O_ANEL=7,O_SUP=8,
     O_REPETE=9,O_ARTIGO=10,O_PERIODOS=11,O_EXEMPLOS=12,O_NEG=13,O_EXT=14,O_CONF=15,O_OUTRAS=16,O_FCIT=17,O_REL=18,O_OBS=19;
 
@@ -643,7 +643,7 @@ function nodes(parent,lvl){
 }
 function vArvore(){
   var allOpen=C.ramos.every(function(r){return st.open['R'+r.n];});
-  return '<div class="sec-h" style="margin-bottom:4px"><p class="note" style="max-width:52ch">Versão 0.3. Cada termo ocupa uma só posição. As remissivas aparecem junto do termo para o qual remetem. '+
+  return '<div class="sec-h" style="margin-bottom:4px"><p class="note" style="max-width:52ch">Versão 0.4. Cada termo ocupa uma só posição. As remissivas aparecem junto do termo para o qual remetem. '+
     'Toque no nome para abrir a ficha.</p><button class="btn-link" data-tree="'+(allOpen?'close':'open')+'">'+(allOpen?'Fechar todos':'Abrir todos')+'</button></div>'+
     C.ramos.map(function(r){ var op=!!st.open['R'+r.n], c=RAMOCOUNT[r.n]||0;
       return '<div class="folder'+(op?' open':'')+'" style="'+rc(r.n)+'" id="ramo-'+r.n+'"><button class="fhead" data-tog="R'+r.n+'" aria-expanded="'+op+'">'+
@@ -807,7 +807,7 @@ function vTermo(nome){
     h+='<section class="sec"><div class="sec-h"><h3>Nas resoluções do Conarq</h3></div><div class="facts">'+
       fact('Definido em',t[T_NRES]+' '+pl(t[T_NRES],'resolução','resoluções')+(t[T_RES]?' <span style="color:var(--muted);font-weight:400">(nº '+esc(t[T_RES])+')</span>':''))+
       fact('Definições encontradas',t[T_OC])+fact('Redações diferentes',t[T_RED])+fact('As definições',esc(t[T_CONV]))+
-      fact('Consta no DBTA',esc(t[T_DBTA]))+fact('Situação no dicionário',esc(t[T_SEL]))+fact('Encaminhamento',esc(t[T_ENC]))+
+      fact('Consta no DIBRATE',esc(t[T_DIBRATE]))+fact('Situação no dicionário',esc(t[T_SEL]))+fact('Encaminhamento',esc(t[T_ENC]))+
       (t[T_IND]?fact('Problemas de redação',t[T_IND]):'')+'</div></section>';
   } else {
     h+='<section class="sec"><p class="note">Este termo não aparece definido nas resoluções do Conarq examinadas no diagnóstico.</p></section>';
@@ -887,12 +887,13 @@ function vSobre(){
     field('Anel nuclear e anel afim','Nos termos das resoluções, o anel nuclear reúne os que são próprios da Arquivologia. O anel afim reúne os de áreas vizinhas, como tecnologia e direito.')+
     '</div></section>';
   h+='<section class="sec"><div class="sec-h"><h3>Fontes principais</h3></div><div class="card fields"><div class="field"><p>'+
-    ['Dicionário brasileiro de terminologia arquivística (Arquivo Nacional, 2005)',
+    ['Dicionário brasileiro de terminologia arquivística, DIBRATE (Arquivo Nacional, 2005)',
      'Glossário da Câmara Técnica de Documentos Eletrônicos (Conarq)',
      'Dicionário de terminologia arquivística (Camargo e Bellotto, 1996)',
      'NOBRADE e ISAD(G)',
      'Resoluções do Conarq'].map(esc).join('\n')+'</p></div>'+
     '<p class="note">A fonte completa de cada definição está na ficha do verbete.</p></div></section>';
+  h+='<section class="sec"><div class="sec-h"><h3>Licença dos dados</h3></div><div class="card fields"><div class="field"><p>'+esc('Os dados do dicionário (árvore de domínio, verbetes e diagnóstico) são publicados sob a licença Creative Commons Atribuição-SemDerivações 3.0 (CC BY-ND 3.0), a mesma do portal do Conarq. Podem ser reproduzidos, com indicação da fonte. A adaptação e a incorporação em outros vocabulários dependem de autorização do Conarq.')+'</p></div></div></section>';
   h+=cartaoContribua();
   return h;
 }

@@ -1,7 +1,7 @@
 """Exporta a árvore de domínio que está no app para uma planilha (.xlsx).
 
 uso: python3 fonte/exportar_arvore.py <versão da árvore> [arquivo de saída]
-ex.: python3 fonte/exportar_arvore.py 0.3
+ex.: python3 fonte/exportar_arvore.py 0.4
 
 Lê os dados já gerados (fonte/core.js) e os ajustes (fonte/ajustes.json). Os códigos saem como texto,
 para o Excel não os converter em datas. Não leva observações de trabalho.

@@ -112,7 +112,7 @@ for row in comp_ws.iter_rows(min_row=2, values_only=True):
 out['compilacao'] = comp
 
 dg = wb2['Diagnóstico por termo']
-dk = ['termo','ramo','anel','ocorrencias','n_res','resolucoes','convergencia','redacoes','dbta','selecao',
+dk = ['termo','ramo','anel','ocorrencias','n_res','resolucoes','convergencia','redacoes','dibrate','selecao',
       'codigo_arvore','ind_formal','encaminhamento','obs']
 diag = []
 for row in dg.iter_rows(min_row=2, values_only=True):

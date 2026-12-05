@@ -1,6 +1,18 @@
 {
-  "_leia": "Ajustes validados que ainda não estão na planilha. Cada ajuste de verbete só é aplicado se o texto da planilha ainda for igual ao campo \"de\"; se a planilha já trouxer o texto de \"para\", o ajuste é ignorado; se trouxer outro texto, vale a planilha e o build_data.py avisa. Quando a planilha incorporar um ajuste, apague-o daqui. Campos: termo (como está na planilha), campo (proposta, classificacao, outras, ver_tambem ou termo), de, para.",
+  "_leia": "Ajustes validados que ainda não estão na planilha. Cada ajuste de verbete só é aplicado se o texto da planilha ainda for igual ao campo \"de\"; se a planilha já trouxer o texto de \"para\", o ajuste é ignorado; se trouxer outro texto, vale a planilha e o build_data.py avisa. Quando a planilha incorporar um ajuste, apague-o daqui. Campos: termo (como está na planilha), campo (proposta, classificacao, outras, ver_tambem ou termo), de, para. Em \"verbetes_novos\" ficam os verbetes validados que a planilha ainda não traz (termo, proposta, definicoes, fonte, classificacao, outras, nota, gramatica); deixam de ser acrescentados quando a planilha os trouxer.",
   "verbetes": [
+    {
+      "termo": "Acesso",
+      "campo": "proposta",
+      "de": "Direito, oportunidade ou meios de encontrar, recuperar e usar a informação.\n\nVer também: Difusão \n(onde será tratada a função acesso).",
+      "para": "Direito, oportunidade ou meios de encontrar, recuperar e usar a informação."
+    },
+    {
+      "termo": "Acesso",
+      "campo": "ver_tambem",
+      "de": "",
+      "para": "Difusão"
+    },
     {
       "termo": "Arquivo (Fundo)",
       "campo": "proposta",
@@ -65,13 +77,13 @@
       "termo": "fundo aberto",
       "campo": "proposta",
       "de": "Fundo arquivístico aberto\nFundo ao qual podem ser acrescentados novos documentos em função do fato de a entidade produtora continuar em atividade",
-      "para": "Fundo ao qual podem ser acrescentados novos documentos em função do fato de a entidade produtora continuar em atividade."
+      "para": "Fundo arquivístico ao qual podem ser acrescentados novos documentos em função do fato de a entidade produtora continuar em atividade."
     },
     {
       "termo": "fundo fechado",
       "campo": "proposta",
       "de": "Fundo arquivístico fechado\nFundo que, não recebe acréscimos de documentos, em função de a entidade produtora não se encontrar mais em atividade",
-      "para": "Fundo que não recebe acréscimos de documentos, em função de a entidade produtora não se encontrar mais em atividade."
+      "para": "Fundo arquivístico que não recebe acréscimos de documentos, em função de a entidade produtora não se encontrar mais em atividade."
     },
     {
       "termo": "Guia",
@@ -137,7 +149,7 @@
       "termo": "Documentação sonora",
       "campo": "outras",
       "de": "",
-      "para": "Documentação fonográfica"
+      "para": "Documentação fonográfica; Documento sonoro"
     },
     {
       "termo": "Descarte",
@@ -174,10 +186,118 @@
       "campo": "termo",
       "de": "Documentação em multimidia",
       "para": "Documentação em multimídia"
+    },
+    {
+      "termo": "Documento textual",
+      "campo": "proposta",
+      "de": "Documentação textual\nGênero documental que utiliza como linguagem básica a mensagem escrita.",
+      "para": "Gênero documental que utiliza como linguagem básica a mensagem escrita."
+    },
+    {
+      "termo": "Documento textual",
+      "campo": "outras",
+      "de": "",
+      "para": "Documento textual"
+    },
+    {
+      "termo": "Documento textual",
+      "campo": "termo",
+      "de": "Documento textual",
+      "para": "Documentação textual"
+    },
+    {
+      "termo": "Documento tridimensional",
+      "campo": "proposta",
+      "de": "é o documento cuja informação é estruturada e representada espacialmente em três dimensões, permitindo a visualização, modelagem, mensuração ou interação com formas volumétricas em ambiente físico ou digital.",
+      "para": "Gênero documental integrado por documentos cuja informação é estruturada e representada espacialmente em três dimensões, permitindo a visualização, modelagem, mensuração ou interação com formas volumétricas em ambiente físico ou digital."
+    },
+    {
+      "termo": "Documento tridimensional",
+      "campo": "classificacao",
+      "de": "",
+      "para": "Tipo/Espécie"
+    },
+    {
+      "termo": "Documento tridimensional",
+      "campo": "outras",
+      "de": "",
+      "para": "Documento tridimensional"
+    },
+    {
+      "termo": "Documento tridimensional",
+      "campo": "termo",
+      "de": "Documento tridimensional",
+      "para": "Documentação tridimensional"
+    },
+    {
+      "termo": "Documentação audiovisual",
+      "campo": "outras",
+      "de": "",
+      "para": "Documento audiovisual"
+    },
+    {
+      "termo": "Documentação iconográfica",
+      "campo": "outras",
+      "de": "",
+      "para": "Documento iconográfico"
+    },
+    {
+      "termo": "Sigilo",
+      "campo": "proposta",
+      "de": "Ver\n    Restrição de acesso",
+      "para": "Restrição de acesso a documentos e informações conforme categorias e prazos definidos."
+    },
+    {
+      "termo": "Sigilo",
+      "campo": "classificacao",
+      "de": "",
+      "para": "Regra/Norma"
+    },
+    {
+      "termo": "Sigilo",
+      "campo": "ver_tambem",
+      "de": "",
+      "para": "Classificação de Segurança; desclassificação"
+    },
+    {
+      "termo": "Processo (dinâmica contínua)",
+      "campo": "proposta",
+      "de": "",
+      "para": "Dinâmica contínua, composta por operações articuladas, que se desenvolve ao longo do tempo e produz uma transformação progressiva."
+    },
+    {
+      "termo": "Processo (dinâmica contínua)",
+      "campo": "classificacao",
+      "de": "",
+      "para": "Processo"
+    },
+    {
+      "termo": "Preservação",
+      "campo": "classificacao",
+      "de": "Processo",
+      "para": "Operação"
+    },
+    {
+      "termo": "Preservação Digital",
+      "campo": "classificacao",
+      "de": "Processo",
+      "para": "Operação"
+    },
+    {
+      "termo": "Conservação",
+      "campo": "classificacao",
+      "de": "Processo",
+      "para": "Operação"
+    },
+    {
+      "termo": "Conservação",
+      "campo": "outras",
+      "de": "preservação, restauração",
+      "para": ""
     }
   ],
   "arvore": {
-    "_leia": "Mudanças na árvore de domínio. \"renomear\" troca o nome de um nó; \"incluir\" cria um nó sob o nó indicado em \"sob\" (pelo nome) ou diretamente no ramo indicado em \"ramo\". Depois disso os códigos são refeitos em ordem alfabética entre irmãos. Um item é ignorado se a árvore da planilha já estiver com o nome novo ou já tiver o nó. \"remissivas\" liga um verbete que só remete a outro (ou que designa o próprio ramo) ao nó em que ele fica na árvore, sem criar nó novo: em \"no\" vai o nome do nó (ou dos nós). Todo verbete precisa estar na árvore: como nó ou como remissiva.",
+    "_leia": "Mudanças na árvore de domínio. \"renomear\" troca o nome de um nó; \"incluir\" cria um nó sob o nó indicado em \"sob\" (pelo nome) ou diretamente no ramo indicado em \"ramo\". Depois disso os códigos são refeitos em ordem alfabética entre irmãos. Um item é ignorado se a árvore da planilha já estiver com o nome novo ou já tiver o nó. \"remissivas\" liga um verbete que só remete a outro (ou que designa o próprio ramo) ao nó em que ele fica na árvore, sem criar nó novo: em \"no\" vai o nome do nó (ou dos nós). Todo verbete precisa estar na árvore: como nó ou como remissiva. \"mover\" muda um nó de lugar (termo; sob = nome do novo nó superior, ou ramo = número do ramo; classe, se mudar). \"retirar\" tira da árvore um nó que não é verbete nem tem subordinados.",
     "renomear": [
       {
         "de": "Arquivo (Fundo)",
@@ -198,6 +318,18 @@
       {
         "de": "Identificação",
         "para": "Identificação arquivística"
+      },
+      {
+        "de": "Documento textual",
+        "para": "Documentação textual"
+      },
+      {
+        "de": "Documento tridimensional",
+        "para": "Documentação tridimensional"
+      },
+      {
+        "de": "Documento cartográfico",
+        "para": "Documentação cartográfica"
       }
     ],
     "incluir": [
@@ -244,6 +376,10 @@
       {
         "termo": "Confidencialidade",
         "sob": "Propriedades e qualidades"
+      },
+      {
+        "termo": "Sigilo",
+        "sob": "Restrição de Acesso"
       }
     ],
     "remissivas": [
@@ -303,26 +439,92 @@
         ]
       },
       {
-        "termo": "Sigilo",
-        "no": [
-          "Restrição de Acesso"
-        ]
-      },
-      {
         "termo": "Processo (dinâmica contínua)",
         "no": [
           "PROCESSOS"
         ]
       }
+    ],
+    "mover": [
+      {
+        "termo": "Preservação",
+        "ramo": 4,
+        "classe": "Operação"
+      },
+      {
+        "termo": "Preservação Digital",
+        "sob": "Preservação",
+        "classe": "Operação"
+      },
+      {
+        "termo": "Conservação",
+        "sob": "Preservação",
+        "classe": "Operação"
+      },
+      {
+        "termo": "Restauração",
+        "sob": "Preservação"
+      },
+      {
+        "termo": "Anexação",
+        "sob": "Juntada"
+      },
+      {
+        "termo": "Apensação",
+        "sob": "Juntada"
+      },
+      {
+        "termo": "Documento",
+        "ramo": 2,
+        "classe": "Coisa"
+      },
+      {
+        "termo": "Documentação tridimensional",
+        "sob": "Documento arquivístico",
+        "classe": "Tipo / Espécie"
+      }
+    ],
+    "retirar": [
+      "Classificação decimal"
     ]
   },
   "diagnostico": {
-    "_leia": "Encaminhamentos validados que fogem à regra geral (termo que é verbete com posição na árvore: \"Harmonizar\" se as resoluções trazem definições distintas, \"Cotejar com a norma\" nos demais casos, \"Anel afim\" para o anel afim). A chave é o termo como está no diagnóstico.",
+    "_leia": "Anel, ramo e encaminhamento validados que fogem ao que a planilha de diagnóstico traz ou à regra geral (termo que é verbete com posição na árvore: \"Harmonizar\" se as resoluções trazem definições distintas, \"Cotejar com a norma\" nos demais casos, \"Anel afim\" para o anel afim). A chave é o termo como está no diagnóstico; cada item pode ter \"anel\" (nuclear ou afim), \"ramo\" (número) e \"encaminhamento\".",
     "preservação": {
+      "anel": "nuclear",
+      "ramo": 4,
       "encaminhamento": "Harmonizar"
     },
     "restauração": {
+      "anel": "nuclear",
+      "ramo": 4,
       "encaminhamento": "Harmonizar"
+    },
+    "conservação": {
+      "ramo": 4
+    },
+    "preservação digital": {
+      "ramo": 4
     }
-  }
+  },
+  "verbetes_novos": [
+    {
+      "termo": "Documento",
+      "proposta": "Unidade de registro de informações, qualquer que seja o suporte ou formato.",
+      "definicoes": "Unidade de registro de informações, qualquer que seja o suporte ou formato.",
+      "fonte": "ARQUIVO NACIONAL (Brasil). Dicionário brasileiro de terminologia arquivística. Rio de Janeiro: Arquivo Nacional, 2005. (Publicações Técnicas, 51), p. 73.",
+      "classificacao": "Coisa",
+      "gramatica": "Substantivo Masculino"
+    },
+    {
+      "termo": "Documentação cartográfica",
+      "proposta": "Gênero documental integrado por documentos que contêm representações gráficas da superfície terrestre ou de corpos celestes e desenhos técnicos.",
+      "definicoes": "Gênero documental integrado por documentos que contêm representações gráficas da superfície terrestre ou de corpos celestes e desenhos técnicos, como mapas, plantas, perfis e fotografias aéreas.",
+      "fonte": "ARQUIVO NACIONAL (Brasil). Dicionário brasileiro de terminologia arquivística. Rio de Janeiro: Arquivo Nacional, 2005. (Publicações Técnicas, 51), p. 74.",
+      "classificacao": "Tipo/Espécie",
+      "outras": "Documento cartográfico",
+      "gramatica": "Locução substantiva, feminino",
+      "nota": "No DIBRATE (2005), a entrada é documento cartográfico. Documento designa a unidade; documentação, o conjunto."
+    }
+  ]
 }

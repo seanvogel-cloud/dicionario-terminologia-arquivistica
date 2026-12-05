@@ -1,5 +1,20 @@
 [
   {
+    "data": "2026-12-05",
+    "versao": "0.6.1",
+    "titulo": "Árvore 0.4: decisões da Câmara Técnica",
+    "itens": [
+      "Os gêneros documentais passam todos a “documentação”: textual, tridimensional e cartográfica juntam-se a audiovisual, iconográfica, sonora e em multimídia. A forma “documento” + adjetivo fica como outra denominação.",
+      "Preservação passa a ser função do ramo 4, com conservação, restauração e preservação digital subordinadas.",
+      "Juntada passa a ser o termo superior de anexação e apensação.",
+      "Sigilo deixa de ser remissiva e ganha verbete próprio, subordinado a restrição de acesso.",
+      "Documento e documentação cartográfica passam a ser verbetes, com a definição do Dicionário brasileiro de terminologia arquivística (DIBRATE). Classificação decimal sai da árvore.",
+      "Processo (dinâmica contínua) recebe definição, e fundo aberto e fundo fechado passam a ser definidos a partir de fundo arquivístico.",
+      "O dicionário passa a 170 verbetes, todos com posição na árvore. Os dados são publicados sob a licença CC BY-ND 3.0."
+    ],
+    "sugestoes": []
+  },
+  {
     "data": "2026-12-04",
     "versao": "0.6",
     "titulo": "Reanálise aplicada: árvore, definições e ligação com as resoluções",

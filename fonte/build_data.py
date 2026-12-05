@@ -10,7 +10,7 @@ def clean(t):
     if t is None: return ''
     t = str(t).replace('\xa0',' ')
     t = re.sub(r'\n{3,}', '\n\n', t).strip()
-    return t
+    return re.sub(r'\bDBTA\b', 'DIBRATE', t)       # sigla adotada para o dicionário de 2005
 
 # ---- ramos canônicos (nomes dos nós-raiz da árvore v0.2)
 ramo_label = {}
@@ -96,6 +96,13 @@ for v in d['verbetes']:
     verbetes.append([termo, proposta, sem_assinatura(termo, clean(v['definicoes'])), sem_marca(clean(v['fonte'])),
                      clean(v['classificacao']), clean(v['outras']), nota_de_escopo(termo, clean(v['escopo'])),
                      clean(v['gramatica']), clean(v['linguas']), '', ver])
+# verbetes validados que ainda não estão na planilha (deixam de ser acrescentados quando a planilha os trouxer)
+_nomes = {nz(v[0]) for v in verbetes}
+for n in AJ.get('verbetes_novos', []):
+    if nz(n['termo']) in _nomes: avisos.append('verbete novo já está na planilha, vale a planilha: ' + n['termo']); continue
+    verbetes.append([n['termo'], n.get('proposta', ''), n.get('definicoes', ''), n.get('fonte', ''), n.get('classificacao', ''),
+                     n.get('outras', ''), n.get('nota', ''), n.get('gramatica', ''), n.get('linguas', ''), '', n.get('ver_tambem', '')])
+    aplicados.append('%s (verbete novo)' % n['termo'])
 _faltam = sorted(set(NOTAS) - set(v[0] for v in verbetes))
 if _faltam:
     raise SystemExit('notas_de_escopo.json cita termos que não estão na planilha: ' + ', '.join(_faltam))
@@ -134,9 +141,24 @@ for inc in AJ['arvore']['incluir']:
     if not pai:
         avisos.append('árvore: não achei o nó-pai de "%s"' % inc['termo']); continue
     irmaos = collections.Counter(n['classe'] for n in nos if n['pai'] is pai and n['classe'])
-    classe = (_VERB.get(nz(inc['termo'])) or [''] * 5)[4].replace('Tipo/Espécie', 'Tipo / Espécie')
+    classe = re.sub(r'[ \t]*/[ \t]*', ' / ', (_VERB.get(nz(inc['termo'])) or [''] * 5)[4])
     if not classe or '\n' in classe: classe = irmaos.most_common(1)[0][0] if irmaos else ''
     nos.append({'antigo': '', 'termo': inc['termo'], 'classe': classe, 'pai': pai})
+# nós que mudam de lugar na árvore (e, se indicado, de classificação)
+for m in AJ['arvore'].get('mover', []):
+    n = _no(m['termo'])
+    pai = _no(m['sob']) if m.get('sob') else _por_cod.get(str(m.get('ramo')))
+    if n is None or pai is None:
+        avisos.append('árvore: não consegui mover "%s"' % m['termo']); continue
+    n['pai'] = pai
+    if m.get('classe'): n['classe'] = m['classe']
+# nós retirados da árvore (só se não tiverem filhos nem forem verbete)
+for r in AJ['arvore'].get('retirar', []):
+    n = _no(r)
+    if n is None: continue
+    if any(x['pai'] is n for x in nos) or nz(r) in _VERB:
+        avisos.append('árvore: "%s" não pode ser retirado (tem subordinados ou é verbete)' % r); continue
+    nos.remove(n)
 def _ordem_antiga(n):
     return [int(x) for x in n['antigo'].split('.')] if n['antigo'] else [9999]
 ordenados = []
@@ -148,6 +170,9 @@ def _numerar(pai):
         ordenados.append(f); _numerar(f)
 _numerar(None)
 MAPA = {n['antigo']: n['cod'] for n in ordenados if n['antigo']}
+for r in AJ['arvore'].get('retirar', []):
+    for a in d['arvore']:
+        if nz(a['termo']) == nz(r): MAPA[a['codigo']] = ''
 arvore = [[n['cod'], n['termo'], n['cod'].split('.')[0] if '.' in n['cod'] else n['cod'], n['classe'], ''] for n in ordenados]
 _NO = {nz(n['termo']): n['cod'] for n in ordenados}
 
@@ -179,7 +204,7 @@ resolucoes = [[r['n'], dt(r['titulo']), clean(r['ementa']), r['status'], r['anex
 # ---- termos (diagnóstico)
 termos = [[clean(t['termo']), ramo_n(t['ramo']) if t['ramo'] != 'Fora da árvore' else 'X', t['anel'],
            t['ocorrencias'], t['n_res'], t['resolucoes'], t['convergencia'], t['redacoes'],
-           t['dbta'], t['selecao'], t['codigo_arvore'], t['ind_formal'],
+           t.get('dibrate', t.get('dbta')), t['selecao'], t['codigo_arvore'], t['ind_formal'],
            t['encaminhamento'], ''] for t in d['diagnostico']]
 
 # ---- outras formas do nome dos verbetes, usadas nas resoluções (fonte/equivalencias.json)
@@ -200,6 +225,9 @@ atualizados = []
 for t in termos:
     k = nz(t[0]); kv = k if k in _VERB else _ALIAS.get(k)
     antes = (t[9], t[10], t[12])
+    _aj = AJ['diagnostico'].get(t[0])
+    if isinstance(_aj, dict):                               # anel e ramo validados que diferem do diagnóstico
+        t[2], t[1] = _aj.get('anel', t[2]), str(_aj.get('ramo', t[1]))
     if kv:
         t[9], t[10] = 'Verbete', _NO.get(kv) or _REM[kv][0]
         t[12] = 'Anel afim' if t[2] == 'afim' else ('Harmonizar' if t[6] == 'Definições distintas' else 'Cotejar com a norma')
@@ -270,7 +298,11 @@ graficos = {
     'notaRes': S[76][1] if len(S[76]) > 1 and S[76][1] else [x for x in S[76] if x][0],
 }
 
-# os números que dependem do encaminhamento são contados dos dados, já com os ajustes
+# os números que dependem do anel, do ramo e do encaminhamento são contados dos dados, já com os ajustes
+graficos['notaRes'] = clean(graficos['notaRes'])
+_ra = collections.Counter((t[1], t[2]) for t in termos)
+graficos['ramo_anel'] = [[r[0], _ra[(r[0], 'nuclear')], _ra[(r[0], 'afim')], _ra[(r[0], 'nuclear')] + _ra[(r[0], 'afim')]] for r in por_ramo]
+kpis[4][1] = sum(1 for t in termos if t[2] == 'nuclear')
 _enc = collections.Counter(t[12] for t in termos)
 graficos['encaminhamento'] = [[rot, _enc[rot]] for rot, _ in graficos['encaminhamento']]
 kpis[5][1], kpis[6][1] = _enc['Harmonizar'], _enc['Candidato prioritário']
@@ -282,7 +314,9 @@ core = {'ramos': RAMOS, 'arvore': arvore, 'verbetes': verbetes, 'resolucoes': re
 
 # ---- ocorrências (arquivo separado, carregado sob demanda; conferência e observação não são publicadas)
 oc = [[clean(c['termo']), clean(c['como_consta']), clean(c['definicao']), c['res'],
-       clean(c['fonte_doc']), clean(c['local']), c['tipo'], c['anel'], clean(c['superordenado']),
+       clean(c['fonte_doc']), clean(c['local']), c['tipo'],
+       (AJ['diagnostico'].get(clean(c['termo'])) or {}).get('anel', c['anel']) if isinstance(AJ['diagnostico'].get(clean(c['termo'])), dict) else c['anel'],
+       clean(c['superordenado']),
        c['i_repete'], c['i_artigo'], c['i_periodos'], c['i_exemplos'], c['i_negativa'],
        c['extensao'], '', clean(c['outras']), clean(c['fonte_citada']),
        clean(c['relacao']), ''] for c in d['compilacao']]

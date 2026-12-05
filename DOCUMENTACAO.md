@@ -98,7 +98,7 @@ e abra `http://localhost:8000/` no navegador.
 
 ### Ajustes validados (`fonte/ajustes.json`)
 
-Guarda o que a Câmara Técnica já validou e ainda não está nas planilhas. Tem três partes.
+Guarda o que a Câmara Técnica já validou e ainda não está nas planilhas. Tem quatro partes.
 
 **`verbetes`**: troca o texto de um campo (`proposta`, `classificacao`, `outras`, `ver_tambem` ou `termo`). Cada item diz o verbete, o campo, o texto que estava na planilha (`de`) e o texto validado (`para`). O ajuste só vale enquanto a planilha trouxer o texto de `de`:
 
@@ -107,15 +107,19 @@ Guarda o que a Câmara Técnica já validou e ainda não está nas planilhas. Te
 
 Assim, uma planilha nova nunca é sobrescrita por um ajuste antigo. Quando a planilha incorporar um ajuste, apague-o do arquivo.
 
+**`verbetes_novos`**: acrescenta um verbete validado que a planilha ainda não traz (`termo`, `proposta`, `definicoes`, `fonte`, `classificacao`, `outras`, `nota`, `gramatica`). Quando a planilha passar a trazer o termo, vale a planilha, e o `build_data.py` avisa.
+
 **`arvore`**: muda a árvore de domínio em relação à planilha.
 
 - `renomear`: troca o nome de um nó.
 - `incluir`: cria um nó, sob o nó indicado em `sob` (pelo nome) ou direto no ramo indicado em `ramo`.
+- `mover`: muda um nó de lugar, com os seus subordinados (`sob` = nome do novo nó superior, ou `ramo` = número do ramo); com `classe`, muda também a classificação do nó.
+- `retirar`: tira da árvore um nó que não é verbete nem tem subordinados.
 - `remissivas`: liga um verbete que só remete a outro ao nó desse outro, sem criar nó novo (em `no` vai o nome do nó, ou dos nós).
 
-A árvore que resulta dessas mudanças é a **versão 0.3** (a aba da planilha ainda é a 0.2). Depois delas os códigos são refeitos: os irmãos ficam em ordem alfabética e a numeração é contínua (os quatro sub-ramos do ramo 6 mantêm a ordem da planilha). Os códigos que o diagnóstico das resoluções traz são convertidos para a numeração nova.
+A árvore que resulta dessas mudanças é a **versão 0.4** (a aba da planilha ainda é a 0.2). Depois delas os códigos são refeitos: os irmãos ficam em ordem alfabética e a numeração é contínua (os quatro sub-ramos do ramo 6 mantêm a ordem da planilha). Os códigos que o diagnóstico das resoluções traz são convertidos para a numeração nova.
 
-**`diagnostico`**: encaminhamentos validados que fogem à regra geral (veja abaixo).
+**`diagnostico`**: anel, ramo e encaminhamento validados que diferem da planilha de diagnóstico ou fogem à regra geral (veja abaixo). Cada item pode ter `anel` (nuclear ou afim), `ramo` (número) e `encaminhamento`. Os números do *Início* e o gráfico por ramo são contados dos dados já ajustados.
 
 **Todo verbete tem de estar na árvore.** Cada verbete precisa ser um nó da árvore ou uma remissiva ligada a um nó. Se a planilha trouxer um verbete sem posição, o `build_data.py` para, lista os que faltam e não grava nada. Para resolver, inclua o termo na aba da árvore ou registre-o em `arvore.incluir` ou `arvore.remissivas`.
 
@@ -167,7 +171,7 @@ Um único objeto, `window.CORE`, com listas em formato compacto (cada registro �
 | `arvore` | 172 nós | código, termo, ramo, classificação, (vazio) |
 | `verbetes` | 168 verbetes | as dez colunas da `Plan1`, na mesma ordem (a nota de escopo vem tratada e a análise vem vazia), mais as remissões "Ver também" |
 | `resolucoes` | 60 resoluções | número, data, ementa, situação, anexo, (vazio), tem terminologia, ocorrências, onde, (vazio) |
-| `termos` | 1.491 termos | termo, ramo, anel, ocorrências, nº de resoluções, resoluções, convergência, redações, DBTA, seleção, código na árvore, indicadores formais, encaminhamento, (vazio), prévia da definição |
+| `termos` | 1.491 termos | termo, ramo, anel, ocorrências, nº de resoluções, resoluções, convergência, redações, DIBRATE, seleção, código na árvore, indicadores formais, encaminhamento, (vazio), prévia da definição |
 | `cruz` | cruzamento dicionário × Conarq | |
 | `kpis`, `graficos` | números e gráficos do *Início* | |
 | `equiv` | outras formas do nome dos verbetes | nome do verbete (sem acentos nem maiúsculas) → lista das outras formas |
@@ -272,10 +276,10 @@ Os ícones dos dois apps são gerados pelo mesmo `python3 fonte/make_icons.py ic
 ## Exportar a árvore
 
 ```
-python3 fonte/exportar_arvore.py 0.3
+python3 fonte/exportar_arvore.py 0.4
 ```
 
-Grava `arvore/Arvore_de_dominio_versao_0.3.xlsx` com a árvore que está no app: código, termo, ramo, classificação, o que mudou em relação à árvore da planilha e as remissivas de cada nó, mais as abas *Remissivas* e *Mudanças*. O número é a versão da árvore (não a do app). Os códigos saem como texto, para o Excel não os converter em datas. Rode depois do `build_data.py`, sempre que a árvore mudar.
+Grava `arvore/Arvore_de_dominio_versao_0.4.xlsx` com a árvore que está no app: código, termo, ramo, classificação, o que mudou em relação à árvore da planilha e as remissivas de cada nó, mais as abas *Remissivas* e *Mudanças*. O número é a versão da árvore (não a do app). Os códigos saem como texto, para o Excel não os converter em datas. Rode depois do `build_data.py`, sempre que a árvore mudar.
 
 ## Histórico de atualizações
 
