@@ -51,7 +51,7 @@ As planilhas são a fonte oficial do dicionário. Tudo o que está em `index.htm
 - `openpyxl`, para ler as planilhas (`pip install openpyxl`).
 - `Pillow`, só para refazer os ícones (`pip install pillow`), com `python3 fonte/make_icons.py icons`.
 
-O app em si não tem dependências nem etapa de compilação: é HTML, CSS e JavaScript puros. As fontes (Montserrat e Inter) vêm do Google Fonts.
+O app em si não tem dependências nem etapa de compilação: é HTML, CSS e JavaScript puros. As fontes (Lora e Nunito Sans) vêm do Google Fonts; sem conexão, o app usa as fontes com e sem serifa do próprio aparelho.
 
 ## Como gerar o site
 
@@ -122,6 +122,8 @@ A planilha de seleção na versão 0.4 já traz a árvore **0.4** e todos os aju
 
 **`diagnostico`**: anel, ramo e encaminhamento validados que diferem da planilha de diagnóstico ou fogem à regra geral (veja abaixo). Cada item pode ter `anel` (nuclear ou afim), `ramo` (número) e `encaminhamento`. Os números do *Início* e o gráfico por ramo são contados dos dados já ajustados.
 
+**Classificação e relação.** Cada termo tem uma só classificação, a do ramo em que está (agente, coisa, processo, operação, instrumento ou método, propriedade); a remissiva tem a do termo para o qual remete. O `build_data.py` avisa quando a planilha traz outro valor. Tipo e parte não são classificação: a aba da árvore tem a coluna *Relação com o termo superior* (genérica ou partitiva), que o app mostra na árvore ("tipo", "parte") e na ficha ("tipo de …", "parte de …").
+
 **Códigos do diagnóstico.** A planilha de diagnóstico das resoluções foi feita com a árvore 0.2 e guarda os códigos daquela numeração. `fonte/codigos_do_diagnostico.json` liga cada um desses códigos ao nome atual do termo, para que o diagnóstico continue apontando para o nó certo. Se um termo mudar de nome na planilha de seleção, mude o nome nesse arquivo também; o `build_data.py` avisa quando não acha um nome.
 
 **Todo verbete tem de estar na árvore.** Cada verbete precisa ser um nó da árvore ou uma remissiva ligada a um nó. Se a planilha trouxer um verbete sem posição, o `build_data.py` para, lista os que faltam e não grava nada. Para resolver, inclua o termo na aba da árvore ou registre-o em `arvore.incluir` ou `arvore.remissivas`.
@@ -171,7 +173,7 @@ Um único objeto, `window.CORE`, com listas em formato compacto (cada registro �
 | Chave | Conteúdo | Campos de cada registro |
 |---|---|---|
 | `ramos` | os 8 ramos | `{n, nome}` |
-| `arvore` | 172 nós (8 ramos, 4 agrupamentos e 160 termos; com as 10 remissivas, 170 termos) | código, termo, ramo, classificação, (vazio) |
+| `arvore` | 172 nós (8 ramos, 4 agrupamentos e 160 termos; com as 10 remissivas, 170 termos) | código, termo, ramo, classificação, relação com o termo superior |
 | `verbetes` | 170 verbetes | as dez colunas da `Plan1`, na mesma ordem (a nota de escopo vem tratada e a análise vem vazia), mais as remissões "Ver também" |
 | `resolucoes` | 60 resoluções | número, data, ementa, situação, anexo, (vazio), tem terminologia, ocorrências, onde, (vazio) |
 | `termos` | 1.491 termos | termo, ramo, anel, ocorrências, nº de resoluções, resoluções, convergência, redações, DIBRATE, seleção, código na árvore, indicadores formais, encaminhamento, (vazio), prévia da definição |
@@ -191,7 +193,7 @@ Um só arquivo, com três partes: o CSS, a estrutura mínima da página (barra s
 
 - As cores são variáveis CSS definidas em `:root`, com um segundo conjunto para o tema escuro (seguindo a preferência do aparelho). A paleta parte das cores usadas hoje nos sites do Arquivo Nacional e do Conarq: azul-marinho (`--brand`), comum aos dois; azul vivo (`--brand-2`) e ouro (`--hi`), do Conarq; verde-limão (`--lime`) e vinho (`--wine`), do Arquivo Nacional. As formas diagonais da abertura e dos cabeçalhos também vêm dessas peças. O app não usa os logotipos das instituições.
 - `--r1` a `--r8` são as cores dos oito ramos; `--s-nuc` e `--s-afi`, as dos anéis nuclear e afim nos gráficos.
-- Duas famílias de letra: Montserrat (títulos e números) e Inter (texto e interface).
+- Duas famílias de letra: Lora, com serifa (títulos, termos, definições e números), e Nunito Sans (interface).
 - As telas entram com uma animação curta ao navegar, e os botões respondem ao toque. Quem pede menos movimento nas configurações do aparelho não vê as animações.
 - O botão flutuante **Sugerir** aparece nas cinco telas principais e abre a ficha de sugestão.
 - No celular, a navegação fica na barra inferior; em telas largas, vira uma barra lateral.

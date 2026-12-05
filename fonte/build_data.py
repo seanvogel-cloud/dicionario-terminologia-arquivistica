@@ -131,7 +131,7 @@ _VERB = {nz(v[0]): v for v in verbetes}
 # os irmãos ficam em ordem alfabética (os sub-ramos do ramo 6 mantêm a ordem da planilha).
 # 'planilha' é o código que está na planilha de seleção; 'antigo' é o código que a planilha de diagnóstico usa
 # para o mesmo termo (numeração da árvore 0.2). Nas planilhas anteriores os dois eram o mesmo.
-nos = [{'planilha': a['codigo'], 'antigo': a['codigo'], 'termo': clean(a['termo']), 'classe': clean(a['classificacao'])} for a in d['arvore']]
+nos = [{'planilha': a['codigo'], 'antigo': a['codigo'], 'termo': clean(a['termo']), 'classe': clean(a['classificacao']), 'relacao': clean(a.get('relacao', ''))} for a in d['arvore']]
 _DIAG = {}
 if LIMPA:
     _DIAG = {k: v for k, v in json.load(open(D + 'codigos_do_diagnostico.json', encoding='utf-8')).items() if not k.startswith('_')}
@@ -187,7 +187,7 @@ for r in AJ['arvore'].get('retirar', []):
         if nz(a['termo']) == nz(r): MAPA[a['codigo']] = ''
 for cod, nome in _DIAG.items():
     if not nome: MAPA[cod] = ''                    # termo que saiu da árvore
-arvore = [[n['cod'], n['termo'], n['cod'].split('.')[0] if '.' in n['cod'] else n['cod'], n['classe'], ''] for n in ordenados]
+arvore = [[n['cod'], n['termo'], n['cod'].split('.')[0] if '.' in n['cod'] else n['cod'], n['classe'], n.get('relacao', '')] for n in ordenados]
 _NO = {nz(n['termo']): n['cod'] for n in ordenados}
 
 # Todo verbete tem de estar na árvore: como nó, ou como remissiva ligada ao nó do termo para o qual remete.
@@ -209,6 +209,15 @@ if _sem:
     raise SystemExit('Todo verbete precisa de posição na árvore de domínio. Estão sem posição: ' + ', '.join(_sem) +
                      '.\nInclua o termo na árvore da planilha ou registre-o em fonte/ajustes.json, em "arvore": '
                      '"incluir" (nó novo) ou "remissivas" (termo que remete a um nó existente).')
+
+# ---- categoria: um só valor por termo, o do ramo em que está; no ramo 5, instrumento ou método (planilha na forma nova)
+_CAT = {'1': {'Agente'}, '2': {'Coisa'}, '3': {'Processo'}, '4': {'Operação'}, '5': {'Instrumento', 'Método'}, '6': {'Propriedade'}, '7': {'Agente'}, '8': {'Agente'}}
+if LIMPA:
+    _cod_de = dict(_NO); _cod_de.update({k: v[0] for k, v in _REM.items()})
+    for v in verbetes:
+        ramo = _cod_de[nz(v[0])].split('.')[0]
+        if v[4] not in _CAT[ramo]:
+            avisos.append('classificação fora da regra: "%s" está no ramo %s e traz "%s" (esperado: %s)' % (v[0], ramo, v[4], ' ou '.join(sorted(_CAT[ramo]))))
 
 # ---- resoluções
 def dt(t):

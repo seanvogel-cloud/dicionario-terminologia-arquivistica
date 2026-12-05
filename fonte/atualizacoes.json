@@ -1,6 +1,18 @@
 [
   {
     "data": "2026-12-05",
+    "versao": "0.6.4",
+    "titulo": "Classificação pelo ramo e nova apresentação",
+    "itens": [
+      "Cada termo passa a ter uma só classificação, a do ramo em que está: agente, coisa, processo, operação, instrumento ou método, propriedade.",
+      "Tipo e parte deixam de ser classificação e passam a indicar a relação com o termo superior, mostrada na árvore e na ficha.",
+      "Na ficha, a posição do termo aparece a partir da árvore de domínio, com os termos superiores e os subordinados.",
+      "Nova letra e apresentação mais leve, com os termos e as definições em tipo de dicionário."
+    ],
+    "sugestoes": []
+  },
+  {
+    "data": "2026-12-05",
     "versao": "0.6.3",
     "titulo": "Classificação de quatro termos acertada",
     "itens": [

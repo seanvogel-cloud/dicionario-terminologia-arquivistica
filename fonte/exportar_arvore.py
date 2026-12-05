@@ -45,8 +45,8 @@ ws['A2'] = ('Regras: cada termo figura em uma única ramificação; os termos es
             'como nó ou como remissiva, que fica junto do termo para o qual remete. A coluna Observação registra o que mudou em '
             'relação à numeração usada no diagnóstico das resoluções (árvore 0.2). A coluna Código está formatada como texto, para o Excel não converter os códigos em datas.')
 ws['A2'].alignment = Alignment(wrap_text=True, vertical='top')
-ws.merge_cells('A1:F1'); ws.merge_cells('A2:F2'); ws.row_dimensions[2].height = 64
-CAB = ['Código', 'Termo (indentado conforme o nível)', 'Ramo', 'Classificação', 'Observação', 'Remissivas (verbetes que remetem a este termo)']
+ws.merge_cells('A1:G1'); ws.merge_cells('A2:G2'); ws.row_dimensions[2].height = 64
+CAB = ['Código', 'Termo (indentado conforme o nível)', 'Ramo', 'Classificação', 'Observação', 'Remissivas (verbetes que remetem a este termo)', 'Relação com o termo superior']
 for j, x in enumerate(CAB, 1):
     c = ws.cell(4, j, x); c.font = Font(bold=True, color='FFFFFF'); c.fill = PatternFill('solid', fgColor=MARINHO)
     c.alignment = Alignment(wrap_text=True, vertical='center')
@@ -64,16 +64,16 @@ for i, a in enumerate(core['arvore'], 5):
             obs.append('Código anterior: %s.' % antes)
             if k not in RENOMEADO: mudancas.append(['Código alterado', termo, antes, cod, ''])
         if k not in VERBETE: obs.append('Nó sem verbete no dicionário.')
-    linha = [cod, termo, '' if raiz else RAMO.get(ramo, ''), classe, ' '.join(obs), '; '.join(REMISSIVAS.get(cod, []))]
+    linha = [cod, termo, '' if raiz else RAMO.get(ramo, ''), classe, ' '.join(obs), '; '.join(REMISSIVAS.get(cod, [])), a[4] if len(a) > 4 else '']
     for j, x in enumerate(linha, 1):
         c = ws.cell(i, j, x or None)
         c.alignment = Alignment(wrap_text=True, vertical='top', indent=2 * max(cod.count('.') - 1, 0) if j == 2 else 0)
         c.border = Border(bottom=fino)
         if raiz: c.font = Font(bold=True); c.fill = PatternFill('solid', fgColor=CLARO)
     ws.cell(i, 1).number_format = '@'
-for col, w in zip('ABCDEF', [12, 52, 40, 20, 54, 44]): ws.column_dimensions[col].width = w
+for col, w in zip('ABCDEFG', [12, 52, 40, 20, 54, 44, 26]): ws.column_dimensions[col].width = w
 ws.freeze_panes = 'C5'
-ws.auto_filter.ref = 'A4:F%d' % (4 + len(core['arvore']))
+ws.auto_filter.ref = 'A4:G%d' % (4 + len(core['arvore']))
 
 def aba(nome, cab, linhas, larguras, nota):
     w = wb.create_sheet(nome)

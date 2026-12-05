@@ -69,6 +69,7 @@ for i in range(5, tw.max_row + 1):
         'ramo': s(tw.cell(i, 3).value),
         'classificacao': s(tw.cell(i, 4).value),
         'obs': s(tw.cell(i, 5).value),
+        'relacao': s(tw.cell(i, 7).value) if 'rela' in s(tw.cell(4, 7).value).lower() else '',   # genérica ou partitiva
     })
 out['arvore'] = tree
 
