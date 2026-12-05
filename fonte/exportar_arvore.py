@@ -43,7 +43,7 @@ ws['A1'].font = Font(bold=True, size=12)
 ws['A2'] = ('Regras: cada termo figura em uma única ramificação; os termos estão em ordem alfabética sob cada ramo e sub-ramo '
             '(os quatro sub-ramos do ramo 6 mantêm a ordem própria); a notação é decimal. Todo verbete do dicionário tem posição: '
             'como nó ou como remissiva, que fica junto do termo para o qual remete. A coluna Observação registra o que mudou em '
-            'relação à árvore da planilha. A coluna Código está formatada como texto, para o Excel não converter os códigos em datas.')
+            'relação à numeração usada no diagnóstico das resoluções (árvore 0.2). A coluna Código está formatada como texto, para o Excel não converter os códigos em datas.')
 ws['A2'].alignment = Alignment(wrap_text=True, vertical='top')
 ws.merge_cells('A1:F1'); ws.merge_cells('A2:F2'); ws.row_dimensions[2].height = 64
 CAB = ['Código', 'Termo (indentado conforme o nível)', 'Ramo', 'Classificação', 'Observação', 'Remissivas (verbetes que remetem a este termo)']
@@ -95,7 +95,7 @@ aba('Remissivas', ['Verbete', 'Fica junto de', 'Código', 'Tipo'], rem, [40, 52,
 ordem = {'Incluído': 0, 'Renomeado': 1, 'Código alterado': 2}
 mudancas.sort(key=lambda r: (ordem[r[0]], [int(x) for x in r[3].split('.')]))
 aba('Mudanças', ['Mudança', 'Termo', 'Código anterior', 'Código atual', 'Detalhe'], mudancas, [18, 50, 16, 14, 40],
-    'O que mudou em relação à árvore que está na planilha de seleção de termos.')
+    'O que mudou em relação à numeração usada no diagnóstico das resoluções (árvore 0.2).')
 os.makedirs(os.path.dirname(SAIDA), exist_ok=True)
 wb.save(SAIDA)
 print('%s: %d nós, %d remissivas, %d mudanças' % (os.path.relpath(SAIDA), len(core['arvore']), len(rem), len(mudancas)))

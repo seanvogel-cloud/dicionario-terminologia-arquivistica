@@ -67,7 +67,8 @@ os códigos foram reconstruídos e conferidos com a versão 0.1 e com a aba *Dic
 | `sw.js`, `manifest.webmanifest`, `icons/` | instalação na tela inicial e uso sem internet |
 | `fonte/` | modelo do app e scripts usados para gerar o site a partir das planilhas |
 | `fonte/atualizacoes.json` | histórico de atualizações mostrado no app |
-| `fonte/notas_de_escopo.json` | notas de escopo publicadas nos verbetes |
+| `fonte/notas_de_escopo.json` | notas de escopo, só para planilhas no formato anterior |
+| `fonte/codigos_do_diagnostico.json` | liga os códigos usados no diagnóstico ao nome atual de cada termo |
 | `fonte/equivalencias.json` | outras formas do nome dos verbetes, usadas nas resoluções |
 | `fonte/ajustes.json` | ajustes validados que ainda não estão na planilha: definições, árvore e encaminhamentos |
 | `android/` | app para Android, em Kotlin |

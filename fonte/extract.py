@@ -24,7 +24,10 @@ out = {}
 
 # ---------- FILE 1 ----------
 wb1 = openpyxl.load_workbook(F1)  # keep formats for code repair
-p1 = wb1['Plan1']
+# a aba das definições chama-se "Propostas de definição" (nas planilhas anteriores, "Plan1")
+NOVA = 'Propostas de definição' in wb1.sheetnames
+p1 = wb1['Propostas de definição' if NOVA else 'Plan1']
+out['planilha_limpa'] = NOVA          # na planilha nova, a coluna Nota de escopo traz só a nota final e a árvore já está na numeração atual
 hdr = [s(c) for c in next(p1.iter_rows(min_row=1, max_row=1, values_only=True))]
 keys = ['termo','proposta','definicoes','fonte','classificacao','outras','escopo','gramatica','linguas','analise']
 verbetes = []
@@ -146,5 +149,5 @@ out['sintese_raw'] = sintese
 D = os.path.dirname(os.path.abspath(__file__)) + '/'
 with open(D+'dados.json','w') as f: json.dump(out, f, ensure_ascii=False)
 for k,v in out.items():
-    print(k, len(v))
+    if isinstance(v, list): print(k, len(v))
 print('codes sample:', [t['codigo'] for t in tree[:12]])

@@ -61,10 +61,14 @@ def sem_marca(t):
 # Nota de escopo: é contexto da definição e é publicada; os comentários de trabalho da mesma coluna, não.
 # Entra no app (1) o texto registrado em notas_de_escopo.json e (2) todo parágrafo da planilha que
 # começa por "Nota de escopo:" ou "Nota:". O resto da célula é comentário e fica de fora.
+LIMPA = bool(d.get('planilha_limpa'))      # planilha de seleção na forma nova (aba "Propostas de definição")
 NOTAS = {k: v for k, v in json.load(open(D + 'notas_de_escopo.json', encoding='utf-8')).items() if not k.startswith('_')}
 _rot_nota = re.compile(r'^\s*nota(?:\s+de\s+escopo)?\s*:\s*', re.I)   # "Nota de escopo:" ou só "Nota:"
 notas_usadas = []
 def nota_de_escopo(termo, celula):
+    if LIMPA:                                 # a coluna traz só a nota final
+        if clean(celula): notas_usadas.append(termo)
+        return clean(celula)
     if termo in NOTAS:
         notas_usadas.append(termo)
         return clean(NOTAS[termo])
@@ -103,7 +107,7 @@ for n in AJ.get('verbetes_novos', []):
     verbetes.append([n['termo'], n.get('proposta', ''), n.get('definicoes', ''), n.get('fonte', ''), n.get('classificacao', ''),
                      n.get('outras', ''), n.get('nota', ''), n.get('gramatica', ''), n.get('linguas', ''), '', n.get('ver_tambem', '')])
     aplicados.append('%s (verbete novo)' % n['termo'])
-_faltam = sorted(set(NOTAS) - set(v[0] for v in verbetes))
+_faltam = [] if LIMPA else sorted(set(NOTAS) - set(v[0] for v in verbetes))
 if _faltam:
     raise SystemExit('notas_de_escopo.json cita termos que não estão na planilha: ' + ', '.join(_faltam))
 
@@ -125,10 +129,18 @@ _VERB = {nz(v[0]): v for v in verbetes}
 # ---- árvore de domínio (a observação é anotação de trabalho: não é publicada)
 # Parte da árvore da planilha, aplica as trocas de nome e as inclusões validadas e refaz os códigos:
 # os irmãos ficam em ordem alfabética (os sub-ramos do ramo 6 mantêm a ordem da planilha).
-nos = [{'antigo': a['codigo'], 'termo': clean(a['termo']), 'classe': clean(a['classificacao'])} for a in d['arvore']]
-_por_cod = {n['antigo']: n for n in nos}
+# 'planilha' é o código que está na planilha de seleção; 'antigo' é o código que a planilha de diagnóstico usa
+# para o mesmo termo (numeração da árvore 0.2). Nas planilhas anteriores os dois eram o mesmo.
+nos = [{'planilha': a['codigo'], 'antigo': a['codigo'], 'termo': clean(a['termo']), 'classe': clean(a['classificacao'])} for a in d['arvore']]
+_DIAG = {}
+if LIMPA:
+    _DIAG = {k: v for k, v in json.load(open(D + 'codigos_do_diagnostico.json', encoding='utf-8')).items() if not k.startswith('_')}
+    _ant = {nz(nome): cod for cod, nome in _DIAG.items() if nome}
+    for n in nos: n['antigo'] = _ant.pop(nz(n['termo']), '')
+    for nome in _ant: avisos.append('codigos_do_diagnostico.json: não achei na árvore o termo "%s"' % nome)
+_por_cod = {n['planilha']: n for n in nos}
 for n in nos:
-    n['pai'] = _por_cod.get(n['antigo'].rsplit('.', 1)[0]) if '.' in n['antigo'] else None
+    n['pai'] = _por_cod.get(n['planilha'].rsplit('.', 1)[0]) if '.' in n['planilha'] else None
 def _no(nome):
     return next((n for n in nos if nz(n['termo']) == nz(nome)), None)
 for r in AJ['arvore']['renomear']:
@@ -143,7 +155,7 @@ for inc in AJ['arvore']['incluir']:
     irmaos = collections.Counter(n['classe'] for n in nos if n['pai'] is pai and n['classe'])
     classe = re.sub(r'[ \t]*/[ \t]*', ' / ', (_VERB.get(nz(inc['termo'])) or [''] * 5)[4])
     if not classe or '\n' in classe: classe = irmaos.most_common(1)[0][0] if irmaos else ''
-    nos.append({'antigo': '', 'termo': inc['termo'], 'classe': classe, 'pai': pai})
+    nos.append({'planilha': '', 'antigo': '', 'termo': inc['termo'], 'classe': classe, 'pai': pai})
 # nós que mudam de lugar na árvore (e, se indicado, de classificação)
 for m in AJ['arvore'].get('mover', []):
     n = _no(m['termo'])
@@ -160,19 +172,21 @@ for r in AJ['arvore'].get('retirar', []):
         avisos.append('árvore: "%s" não pode ser retirado (tem subordinados ou é verbete)' % r); continue
     nos.remove(n)
 def _ordem_antiga(n):
-    return [int(x) for x in n['antigo'].split('.')] if n['antigo'] else [9999]
+    return [int(x) for x in n['planilha'].split('.')] if n['planilha'] else [9999]
 ordenados = []
 def _numerar(pai):
     filhos = [n for n in nos if n['pai'] is pai]
-    filhos.sort(key=_ordem_antiga if (pai and pai['antigo'] == '6') or pai is None else (lambda n: nz(n['termo'])))
+    filhos.sort(key=_ordem_antiga if (pai and pai['planilha'] == '6') or pai is None else (lambda n: nz(n['termo'])))
     for i, f in enumerate(filhos, 1):
-        f['cod'] = f['antigo'] if pai is None else '%s.%d' % (pai['cod'], i)
+        f['cod'] = f['planilha'] if pai is None else '%s.%d' % (pai['cod'], i)
         ordenados.append(f); _numerar(f)
 _numerar(None)
 MAPA = {n['antigo']: n['cod'] for n in ordenados if n['antigo']}
 for r in AJ['arvore'].get('retirar', []):
     for a in d['arvore']:
         if nz(a['termo']) == nz(r): MAPA[a['codigo']] = ''
+for cod, nome in _DIAG.items():
+    if not nome: MAPA[cod] = ''                    # termo que saiu da árvore
 arvore = [[n['cod'], n['termo'], n['cod'].split('.')[0] if '.' in n['cod'] else n['cod'], n['classe'], ''] for n in ordenados]
 _NO = {nz(n['termo']): n['cod'] for n in ordenados}
 

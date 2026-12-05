@@ -25,7 +25,8 @@ As planilhas são a fonte oficial do dicionário. Tudo o que está em `index.htm
 | `icons/` | ícones do app | gerados por `fonte/make_icons.py` |
 | `fonte/app_tpl.html` | modelo do app: toda a aparência (CSS) e todo o comportamento (JavaScript) | **sim** |
 | `fonte/atualizacoes.json` | histórico de atualizações mostrado no app | **sim** |
-| `fonte/notas_de_escopo.json` | notas de escopo publicadas nos verbetes | **sim** |
+| `fonte/notas_de_escopo.json` | notas de escopo, só para planilhas no formato anterior | **sim** |
+| `fonte/codigos_do_diagnostico.json` | liga os códigos que o diagnóstico usa (árvore 0.2) ao nome atual de cada termo | **sim** |
 | `fonte/equivalencias.json` | outras formas do nome dos verbetes, usadas nas resoluções | **sim** |
 | `fonte/ajustes.json` | ajustes validados que ainda não estão na planilha: definições, árvore e encaminhamentos | **sim** |
 | `fonte/extract.py` | lê as duas planilhas e grava `fonte/dados.json` | sim |
@@ -85,14 +86,14 @@ e abra `http://localhost:8000/` no navegador.
 
 | Aba | Uso no app |
 |---|---|
-| `Plan1` | os verbetes do dicionário. Colunas, na ordem: termo, proposta de definição, definições recolhidas, fonte, classificação, outras denominações, nota de escopo, indicativo de gramática, termo em outras línguas, análise |
+| `Propostas de definição` (antes `Plan1`) | os verbetes do dicionário. Colunas, na ordem: termo, proposta de definição, definições recolhidas, fonte, classificação, outras denominações, nota de escopo, indicativo de gramática, termo em outras línguas, análise |
 | `Árvore de domínio - ver 0.2` | a árvore de domínio (código, termo, ramo, classificação) |
 | `Equilíbrio dos ramos`, `Linhas retiradas`, `Leia-me` | não são usadas no app: são material de trabalho |
 | `Árvore de domínio -versao 0.1` | não é usada no app; serviu para conferir os códigos da versão 0.2 |
 
 **Atenção aos códigos da árvore.** Na aba da árvore, o Excel converteu códigos em datas (`1.1` virou 01/01/2026, `2.3.1` virou uma data com ano). O `extract.py` reconstrói o código a partir do dia, do mês e, quando o formato da célula mostra ano, do ano. Para evitar o problema na origem, formate a coluna de códigos como **Texto** antes de digitar.
 
-**Abas que podem faltar.** O `extract.py` só precisa da `Plan1` e da aba da árvore (achada pelo nome; se houver mais de uma versão, vale a mais recente). As demais abas da planilha de seleção não são lidas.
+**Abas que podem faltar.** O `extract.py` só precisa da aba `Propostas de definição` (ou `Plan1`, nas planilhas anteriores) e da aba da árvore (achada pelo nome; se houver mais de uma versão, vale a mais recente). As demais abas da planilha de seleção não são lidas.
 
 **Outras formas do nome.** Quando as resoluções do Conarq usam outra forma do nome de um verbete (por exemplo, "documento audiovisual" para o verbete *Documentação audiovisual*), registre-a em `fonte/equivalencias.json` (nome do verbete → lista das outras formas). A ficha de cada nome aponta para a outra, e o termo das resoluções passa a constar como verbete. O `build_data.py` para se o arquivo citar um verbete que não existe.
 
@@ -117,9 +118,11 @@ Assim, uma planilha nova nunca é sobrescrita por um ajuste antigo. Quando a pla
 - `retirar`: tira da árvore um nó que não é verbete nem tem subordinados.
 - `remissivas`: liga um verbete que só remete a outro ao nó desse outro, sem criar nó novo (em `no` vai o nome do nó, ou dos nós).
 
-A árvore que resulta dessas mudanças é a **versão 0.4** (a aba da planilha ainda é a 0.2). Depois delas os códigos são refeitos: os irmãos ficam em ordem alfabética e a numeração é contínua (os quatro sub-ramos do ramo 6 mantêm a ordem da planilha). Os códigos que o diagnóstico das resoluções traz são convertidos para a numeração nova.
+A planilha de seleção na versão 0.4 já traz a árvore **0.4** e todos os ajustes anteriores; por isso essas listas estão vazias e só voltam a ser usadas quando houver decisão nova ainda não lançada na planilha. Depois delas os códigos são refeitos: os irmãos ficam em ordem alfabética e a numeração é contínua (os quatro sub-ramos do ramo 6 mantêm a ordem da planilha). Os códigos que o diagnóstico das resoluções traz são convertidos para a numeração nova.
 
 **`diagnostico`**: anel, ramo e encaminhamento validados que diferem da planilha de diagnóstico ou fogem à regra geral (veja abaixo). Cada item pode ter `anel` (nuclear ou afim), `ramo` (número) e `encaminhamento`. Os números do *Início* e o gráfico por ramo são contados dos dados já ajustados.
+
+**Códigos do diagnóstico.** A planilha de diagnóstico das resoluções foi feita com a árvore 0.2 e guarda os códigos daquela numeração. `fonte/codigos_do_diagnostico.json` liga cada um desses códigos ao nome atual do termo, para que o diagnóstico continue apontando para o nó certo. Se um termo mudar de nome na planilha de seleção, mude o nome nesse arquivo também; o `build_data.py` avisa quando não acha um nome.
 
 **Todo verbete tem de estar na árvore.** Cada verbete precisa ser um nó da árvore ou uma remissiva ligada a um nó. Se a planilha trouxer um verbete sem posição, o `build_data.py` para, lista os que faltam e não grava nada. Para resolver, inclua o termo na aba da árvore ou registre-o em `arvore.incluir` ou `arvore.remissivas`.
 
@@ -152,7 +155,7 @@ As planilhas guardam, junto com o conteúdo terminológico, anotações de traba
 
 As colunas esvaziadas continuam existindo, vazias, para que as posições das demais não mudem.
 
-**Nota de escopo.** Na planilha, essa coluna mistura notas de escopo e comentários de trabalho. No app entra:
+**Nota de escopo.** Na planilha de seleção na versão 0.4 (aba `Propostas de definição`), a coluna traz só a nota final, e é ela que o app publica. Nas planilhas anteriores (aba `Plan1`), a coluna misturava notas de escopo e comentários de trabalho; nesse caso entra no app:
 
 1. o texto registrado em `fonte/notas_de_escopo.json` para o termo (a chave é o termo, escrito como na planilha); ou
 2. na falta dele, todo parágrafo da célula que começa por `Nota de escopo:` ou por `Nota:`.
@@ -169,7 +172,7 @@ Um único objeto, `window.CORE`, com listas em formato compacto (cada registro �
 |---|---|---|
 | `ramos` | os 8 ramos | `{n, nome}` |
 | `arvore` | 172 nós (8 ramos, 4 agrupamentos e 160 termos; com as 10 remissivas, 170 termos) | código, termo, ramo, classificação, (vazio) |
-| `verbetes` | 168 verbetes | as dez colunas da `Plan1`, na mesma ordem (a nota de escopo vem tratada e a análise vem vazia), mais as remissões "Ver também" |
+| `verbetes` | 170 verbetes | as dez colunas da `Plan1`, na mesma ordem (a nota de escopo vem tratada e a análise vem vazia), mais as remissões "Ver também" |
 | `resolucoes` | 60 resoluções | número, data, ementa, situação, anexo, (vazio), tem terminologia, ocorrências, onde, (vazio) |
 | `termos` | 1.491 termos | termo, ramo, anel, ocorrências, nº de resoluções, resoluções, convergência, redações, DIBRATE, seleção, código na árvore, indicadores formais, encaminhamento, (vazio), prévia da definição |
 | `cruz` | cruzamento dicionário × Conarq | |
@@ -279,7 +282,7 @@ Os ícones dos dois apps são gerados pelo mesmo `python3 fonte/make_icons.py ic
 python3 fonte/exportar_arvore.py 0.4
 ```
 
-Grava `arvore/Arvore_de_dominio_versao_0.4.xlsx` com a árvore que está no app: código, termo, ramo, classificação, o que mudou em relação à árvore da planilha e as remissivas de cada nó, mais as abas *Remissivas* e *Mudanças*. O número é a versão da árvore (não a do app). Os códigos saem como texto, para o Excel não os converter em datas. Rode depois do `build_data.py`, sempre que a árvore mudar.
+Grava `arvore/Arvore_de_dominio_versao_0.4.xlsx` com a árvore que está no app: código, termo, ramo, classificação, o código que o termo tem na numeração do diagnóstico, quando é outro, e as remissivas de cada nó, mais as abas *Remissivas* e *Mudanças*. O número é a versão da árvore (não a do app). Os códigos saem como texto, para o Excel não os converter em datas. Rode depois do `build_data.py`, sempre que a árvore mudar.
 
 ## Histórico de atualizações
 
